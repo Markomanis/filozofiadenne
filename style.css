@@ -360,6 +360,17 @@ zvaz-image {
     font-weight: 700;
 }
 
+.pdf-link {
+    margin-left: 10px;
+}
+
+.issue a.pdf-download {
+    margin-left: 8px;
+    background: white;
+    color: #111;
+    border: 1px solid #111;
+}
+
 .article-page {
     max-width: 780px;
     margin: 80px auto;
