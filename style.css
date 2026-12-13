@@ -641,3 +641,176 @@ zvaz-image {
         box-sizing: border-box;
     }
 }
+
+/* FILOZOFICKÉ MINÚTKY */
+.minutka-card .lecture-card-image img {
+    aspect-ratio: 4 / 5;
+    object-position: center top;
+}
+
+.minutka-meta {
+    margin: -8px 0 20px;
+    font-size: 15px;
+    opacity: 0.7;
+}
+
+.minutka-page .carousel {
+    max-width: 540px;
+    margin: 36px auto 10px;
+}
+
+.carousel-controls {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.carousel.is-enhanced .carousel-controls {
+    display: flex;
+}
+
+.carousel-btn {
+    width: 46px;
+    height: 46px;
+    border: 1px solid #111;
+    background: #111;
+    color: white;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.carousel-btn:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.carousel-btn:focus-visible,
+.carousel-track:focus-visible {
+    outline: 3px solid #111;
+    outline-offset: 3px;
+}
+
+.carousel-counter {
+    font-weight: 700;
+    font-size: 17px;
+}
+
+.carousel-track {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+}
+
+.carousel.is-enhanced .carousel-track {
+    scrollbar-width: none;
+}
+
+.carousel.is-enhanced .carousel-track::-webkit-scrollbar {
+    display: none;
+}
+
+.carousel-track .slide {
+    flex: 0 0 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+}
+
+.slide figure {
+    margin: 0;
+}
+
+.slide img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #111;
+}
+
+.slide figcaption {
+    padding: 18px 2px 8px;
+}
+
+.article-page .slide figcaption p {
+    margin: 0 0 14px;
+    font-size: 17px;
+    line-height: 1.65;
+}
+
+.slide-label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.7;
+}
+
+.article-page .slide figcaption .slide-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.slide figcaption blockquote {
+    margin: 0 0 14px;
+    padding-left: 14px;
+    border-left: 3px solid #111;
+}
+
+.slide figcaption blockquote p {
+    font-style: italic;
+}
+
+.article-page .slide figcaption .slide-source {
+    font-size: 15px;
+    opacity: 0.75;
+}
+
+.slide figcaption a {
+    color: #111;
+    font-weight: 700;
+}
+
+.article-page .minutka-signature {
+    margin-top: 40px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .carousel-track {
+        scroll-behavior: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .minutka-page .carousel {
+        max-width: 100%;
+    }
+}
+
+.carousel.is-enhanced .carousel-track {
+    align-items: flex-start;
+    transition: height 0.25s ease;
+}
+
+.slide figcaption .slide-list {
+    margin: 0 0 14px;
+    padding-left: 24px;
+}
+
+.slide figcaption .slide-list li {
+    margin-bottom: 10px;
+    font-size: 17px;
+    line-height: 1.65;
+}
