@@ -814,3 +814,15 @@ zvaz-image {
     font-size: 17px;
     line-height: 1.65;
 }
+
+.lecture-card .lecture-kind {
+    margin: 14px 0 6px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.7;
+}
+
+.lecture-card .lecture-kind + h2 {
+    margin-top: 0;
+}
