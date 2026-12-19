@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="sk"><head><meta charset="UTF-8">
+<title>Existencializmus: Všetko na jednom mieste – Ťahák | FilozofiaDenne</title>
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', sans-serif; font-size: 9.4pt; line-height: 1.46; color: #1a1a1a;
+       -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+a { color: inherit; }
+.page { width: 210mm; height: 297mm; position: relative; overflow: hidden; background: #fff;
+        break-after: page; page-break-after: always; }
+.page:last-of-type { break-after: auto; page-break-after: auto; }
+.star { color: #a51317; }
+
+/* --- vnútorná strana --- */
+.head { position: absolute; left: 0; top: 0; right: 0; height: 43mm; background: #161616; color: #fff; }
+.head::before { content: ""; position: absolute; inset: 0;
+   background: repeating-linear-gradient(115deg, rgba(255,255,255,.055) 0 .2mm, transparent .2mm 3.6mm); }
+.head .label { position: absolute; left: 16mm; top: 10.5mm; font-size: 6.6pt; letter-spacing: .26em; color: #c9c9c9; }
+.head .title { position: absolute; left: 16mm; top: 20.5mm; right: 50mm; font-weight: 300; font-size: 20pt;
+               line-height: 1.12; color: #fff; }
+.head .logo { position: absolute; right: 37mm; top: 7mm; font-family: 'Brush Script MT', cursive; font-style: italic;
+              font-size: 27pt; color: #fff; }
+.head .pg { position: absolute; right: 13mm; top: 6mm; width: 20mm; height: 20mm; border-radius: 50%; overflow: hidden; }
+.head .pg img, .c-pigeon img, .e-pigeon img, .foot .fp img { width: 100%; height: 100%; display: block;
+   filter: invert(1); mix-blend-mode: screen; }
+.head svg.edge { position: absolute; left: 0; right: 0; bottom: -8.8mm; width: 210mm; height: 9mm; }
+.content { position: absolute; left: 16mm; right: 16mm; top: 52mm; bottom: 19mm; }
+.foot { position: absolute; left: 16mm; right: 16mm; bottom: 7.5mm; border-top: .25mm solid #bdbdbd;
+        padding-top: 2mm; display: flex; align-items: center; font-size: 7.2pt; color: #666; }
+.foot .fp { width: 6.5mm; height: 6.5mm; border-radius: 50%; overflow: hidden; background: #161616; margin-right: 2mm; }
+.foot b { color: #111; font-weight: 600; }
+.foot .n { margin-left: auto; }
+
+h2 { font-family: Georgia, serif; font-weight: 700; font-size: 12pt; margin: 4.6mm 0 2.4mm; padding-bottom: 1mm;
+     border-bottom: .55mm solid #111; line-height: 1.2; }
+h2 small { font-weight: 400; font-style: italic; font-size: 8.4pt; color: #555; }
+.content > h2:first-child { margin-top: 0; }
+p { margin: 0 0 2.6mm; }
+p.lead { font-size: 9.6pt; }
+p.note { font-size: 8pt; color: #555; margin-bottom: 3mm; line-height: 1.4; }
+p.cap { font-size: 8pt; color: #555; margin: 2mm 0 0; }
+
+.callout { padding: 2.5mm 3.6mm; margin: 3mm 0; font-size: 9pt; line-height: 1.42; }
+.callout.red { border: .3mm solid #a51317; border-left: 1.3mm solid #a51317; color: #a51317; }
+.callout.red b, .callout.red a { color: #a51317; }
+.callout.ink { border: .3mm solid #111; }
+.callout.dark { background: #111; color: #fff; padding: 3.4mm 4mm; }
+.callout.dark b { font-family: Georgia, serif; font-size: 11pt; }
+
+.cards { display: grid; gap: 2.4mm; }
+.cards.c2 { grid-template-columns: 1fr 1fr; }
+.cards.c3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { border: .3mm solid #111; padding: 2.4mm 3mm; background: #fff; }
+.card.dark { background: #111; color: #fff; }
+.card .k { font-size: 6.4pt; letter-spacing: .2em; font-weight: 700; color: #a51317; }
+.card.dark .k { color: #e45a5f; }
+.card .h { font-family: Georgia, serif; font-weight: 700; font-size: 12pt; margin: .6mm 0; }
+.card .d { font-size: 8.6pt; line-height: 1.38; }
+
+ol.theses { padding-left: 5.2mm; margin: 0; }
+ol.theses li { margin-bottom: 1.5mm; padding-left: 1mm; }
+ol.qs { list-style: none; counter-reset: q; padding: 0; margin: 0; }
+ol.qs li { counter-increment: q; position: relative; padding-left: 7mm; margin-bottom: 2.2mm; }
+ol.qs li::before { content: counter(q); position: absolute; left: 0; top: .5mm; width: 4.6mm; height: 4.6mm;
+   border-radius: 50%; background: #111; color: #fff; font-size: 6.8pt; font-weight: 700; text-align: center; line-height: 4.6mm; }
+.lines i { display: block; height: 7.6mm; border-bottom: .25mm solid #c7c7c7; }
+ul.online { padding-left: 4.6mm; margin: 0 0 2mm; }
+ul.online li { margin-bottom: 1.2mm; font-size: 8.8pt; }
+
+table.t { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 8.2pt; line-height: 1.36; margin: 0 0 1mm; }
+table.t th { background: #111; color: #fff; font-size: 6.6pt; letter-spacing: .2em; font-weight: 600; text-align: left;
+             padding: 2mm 2.4mm; }
+table.t td { padding: 1.45mm 2.4mm; vertical-align: top; border-bottom: .2mm solid #dcdcdc; }
+table.t tr.z td { background: #f3f3f3; }
+table.t tr.grp td { background: #e3e3e3; font-weight: 700; font-size: 6.9pt; letter-spacing: .2em; padding: 1.3mm 2.4mm; }
+table.t td i { color: #444; }
+table.cmp td { font-size: 8.2pt; }
+
+.lit { border-left: 1mm solid #111; padding: .2mm 0 .2mm 2.8mm; margin: 0 0 1.9mm; }
+.lit .lt { font-size: 8.9pt; line-height: 1.3; }
+.lit .lt b { font-family: Georgia, serif; font-size: 9.6pt; }
+.lit .ld { font-size: 8pt; color: #333; line-height: 1.3; }
+
+.eq { display: flex; align-items: stretch; gap: 2mm; }
+.eqb { flex: 1; border: .3mm solid #111; padding: 2.4mm 2.6mm; text-align: center; }
+.eqb .k { font-size: 6.4pt; letter-spacing: .2em; font-weight: 700; color: #a51317; }
+.eqb b { display: block; font-family: Georgia, serif; font-size: 11pt; margin: .5mm 0; }
+.eqb span { font-size: 8pt; color: #444; }
+.eqb.dk { background: #111; color: #fff; }
+.eqb.dk .k { color: #e45a5f; } .eqb.dk span { color: #d0d0d0; }
+.eqo { align-self: center; font-family: Georgia, serif; font-size: 16pt; font-weight: 700; }
+
+/* --- titulka --- */
+.cover, .closing { background: #151515; color: #fff; }
+.cover::before, .closing::before { content: ""; position: absolute; inset: 0;
+   background: repeating-linear-gradient(115deg, rgba(255,255,255,.05) 0 .2mm, transparent .2mm 4mm); }
+.c-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 8.6mm; background: #a51317; }
+.c-pigeon { position: absolute; left: 18mm; top: 14mm; width: 35mm; height: 35mm; border-radius: 50%; overflow: hidden; }
+.c-logo { position: absolute; right: 14mm; top: 13mm; font-family: 'Brush Script MT', cursive; font-style: italic; font-size: 41pt; }
+.c-main { position: absolute; left: 18mm; right: 18mm; top: 96mm; }
+.c-title { font-family: Georgia, serif; font-weight: 700; font-size: 52pt; line-height: 1.05; }
+.c-sub { font-family: Georgia, serif; font-style: italic; font-size: 22pt; color: #d6d6d6; margin-top: 5mm; }
+.c-rule { width: 38mm; height: 1.1mm; background: #a51317; margin: 10mm 0 8mm; }
+.c-desc { font-weight: 300; font-size: 11.2pt; color: #c9c9c9; max-width: 150mm; line-height: 1.55; }
+.c-vl { margin-top: 9mm; font-size: 7pt; letter-spacing: .18em; color: #e45a5f; }
+.c-link { margin-top: 1mm; font-size: 9.5pt; text-decoration: underline; }
+.c-sign { position: absolute; left: 18mm; bottom: 46mm; font-family: 'Brush Script MT', cursive; font-style: italic; font-size: 34pt; }
+.c-role { position: absolute; left: 18mm; bottom: 38mm; font-size: 6.8pt; letter-spacing: .12em; color: #c9c9c9; }
+.c-url { position: absolute; left: 18mm; bottom: 17mm; font-size: 7.4pt; letter-spacing: .14em; color: #c9c9c9; }
+
+/* --- záverečná strana --- */
+.e-pigeon { position: absolute; left: 76mm; top: 33mm; width: 58mm; height: 58mm; border-radius: 50%; overflow: hidden; }
+.e-logo { position: absolute; left: 0; right: 0; top: 99mm; text-align: center; font-family: 'Brush Script MT', cursive;
+          font-style: italic; font-size: 38pt; }
+.e-tag { position: absolute; left: 0; right: 0; top: 123mm; text-align: center; font-size: 6.6pt; letter-spacing: .14em; color: #c9c9c9; }
+.e-body { position: absolute; left: 20mm; right: 20mm; top: 138mm; text-align: center; font-weight: 300; font-size: 10pt;
+          line-height: 1.6; color: #e6e6e6; }
+.e-body b { font-weight: 700; color: #fff; } .e-body p { margin: 0 0 6mm; }
+.e-qr { position: absolute; left: 90mm; top: 183mm; width: 30mm; height: 30mm; background: #fff; padding: 2.2mm; border-radius: 2mm; }
+.e-qr svg { width: 100%; height: 100%; display: block; }
+.e-qrcap { position: absolute; left: 0; right: 0; top: 217mm; text-align: center; font-size: 8.6pt; color: #ddd; line-height: 1.45; }
+.e-qrcap b { color: #fff; }
+.e-sign { position: absolute; left: 0; right: 0; bottom: 49mm; text-align: center; font-family: 'Brush Script MT', cursive;
+          font-style: italic; font-size: 30pt; }
+.e-role { position: absolute; left: 0; right: 0; bottom: 41mm; text-align: center; font-size: 6.4pt; letter-spacing: .12em; color: #c9c9c9; }
+.e-note { position: absolute; left: 14mm; right: 14mm; bottom: 15mm; text-align: center; font-size: 6.8pt; color: #bdbdbd; line-height: 1.5; }
+.e-note a { color: #bdbdbd; }
+</style></head><body>
+<section class="page cover">
+  <div class="c-pigeon"><img src="../images/holub-kruh.png" alt=""></div>
+  <div class="c-logo">FilozofiaDenne</div>
+  <div class="c-main">
+    <div class="c-title">Existencializmus</div>
+    <div class="c-sub">Všetko na jednom mieste</div>
+    <div class="c-rule"></div>
+    <p class="c-desc">Ťahák a študijný sprievodca k prednáške: slovníček pojmov, osoby a časová os,
+    hlavné hlasy, príklady z prednášky, odporúčaná literatúra a otázky na zamyslenie.</p>
+    <div class="c-vl">V I D E O&nbsp;&nbsp;&nbsp;P R E D N Á Š K A</div>
+    <div class="c-link"><a href="https://www.youtube.com/watch?v=oAW5NjxevIA">youtube.com/watch?v=oAW5NjxevIA</a></div>
+  </div>
+  <div class="c-sign">Marko Marciano</div>
+  <div class="c-role">F I L O Z O F &nbsp;·&nbsp; F I L O Z O F I A D E N N E</div>
+  <div class="c-url">www.filozofiadenne.sk</div>
+  <div class="c-bar"></div>
+</section>
+<section class="page inner">
+  <div class="head">
+    <div class="label">ŤAHÁK · EXISTENCIALIZMUS</div>
+    <div class="title">Existencializmus na jednej strane</div>
+    <div class="logo">FilozofiaDenne</div>
+    <div class="pg"><img src="../images/holub-kruh.png" alt=""></div>
+    <svg class="edge" viewBox="0 0 210 9" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 0 L0 4.95 L5.80 2.44 L11.59 6.10 L16.38 5.21 L21.17 5.20 L25.90 5.00 L30.63 4.17 L36.87 1.85 L43.10 4.34 L49.30 7.30 L55.50 4.44 L60.89 5.87 L66.29 7.04 L73.09 4.21 L79.90 7.13 L84.59 7.53 L89.27 4.96 L94.35 2.20 L99.43 5.02 L107.19 2.65 L114.96 5.88 L122.01 4.03 L129.07 5.78 L133.82 1.78 L138.57 4.70 L145.79 4.43 L153.01 5.04 L159.86 4.61 L166.70 4.99 L174.38 6.38 L182.05 4.82 L188.85 5.13 L195.65 6.81 L203.07 3.42 L210.00 7.14 L210 0 Z" fill="#161616"/></svg>
+  </div>
+  <div class="content">
+<p class="lead">Existencializmus nie je jedna škola s jednotným učením. V <b>užšom zmysle</b> je to filozofické a
+literárne hnutie, ktoré sa dostalo do centra pozornosti vo Francúzsku v štyridsiatych a päťdesiatych rokoch
+20. storočia (Jean-Paul Sartre, Simone de Beauvoir). V <b>širšom zmysle</b> týmto slovom spätne označujeme príbuzné
+spôsoby uvažovania o ľudskej existencii, od Kierkegaarda po Dostojevského a Nietzscheho. Spája ich otázka, čo pre
+konkrétneho človeka znamená žiť vlastný život, keď sa musí rozhodnúť, nemá istotu, ako to dopadne, a svojím
+rozhodnutím sa sám mení.</p>
+
+<div class="callout red">
+<b>Tento ťahák patrí k video prednáške <i>Existencializmus: Všetko na jednom mieste</i>.</b><br>
+Pozri ju na YouTube: <a href="https://www.youtube.com/watch?v=oAW5NjxevIA">youtube.com/watch?v=oAW5NjxevIA</a>. Ťahák ti poslúži počas prednášky aj po nej,
+pri samostatnom čítaní existencialistov.
+</div>
+
+<h2>Štyri otázky, okolo ktorých sa všetko točí <small>(autori sa v odpovediach rozchádzajú)</small></h2>
+<div class="cards c2">
+  <div class="card"><div class="k">DANÉ</div><div class="h">Fakticita</div>
+    <div class="d">Kde, kedy a ako sme sa narodili, nevolíme. Sme „vrhnutí“ do sveta. <i>(Heidegger)</i></div></div>
+  <div class="card"><div class="k">VOĽBA</div><div class="h">Sloboda a projekt</div>
+    <div class="d">V rámci toho, čo je dané, si sami určujeme, čo budeme robiť a kým budeme. <i>(Sartre)</i></div></div>
+  <div class="card"><div class="k">SVET MLČÍ</div><div class="h">Absurdno</div>
+    <div class="d">Túžba po zmysle naráža na ticho sveta. Čo robiť potom? <i>(Camus)</i></div></div>
+  <div class="card dark"><div class="k">DRUHÍ</div><div class="h">Dvojznačnosť</div>
+    <div class="d">Chcieť vlastnú slobodu znamená chcieť aj slobodu druhých. <i>(Beauvoir)</i></div></div>
+</div>
+
+<h2>Päť téz, ktoré treba vedieť</h2>
+<ol class="theses">
+<li><b>Existencia predchádza esenciu.</b> Človek nemá vopred danú podstatu ani funkciu (na rozdiel od Aristotela).
+Čím bude, určuje svojimi voľbami.</li>
+<li><b>Sloboda je radikálna a nesie zodpovednosť.</b> „Človek je odsúdený na slobodu“ (Sartre). Ani rozhodnutie
+nerozhodnúť sa nie je únikom.</li>
+<li><b>Sme vrhnutí do sveta.</b> Miesto, čas a okolnosti narodenia nevolíme (fakticita). Sloboda sa odohráva
+v týchto hraniciach.</li>
+<li><b>Svet mlčí.</b> Z napätia medzi túžbou po zmysle a mlčaním sveta vzniká absurdno (Camus). Zmysel nie je daný,
+dávame ho my.</li>
+<li><b>Sloboda nie je súkromná vec.</b> Naše možnosti závisia od materiálnych a spoločenských podmienok a naše
+voľby druhým možnosti otvárajú alebo uzatvárajú (Beauvoir).</li>
+</ol>
+
+<div class="callout red">
+<b>Pozor na nálepku.</b> Camus v rozhovore z 15. novembra 1945 (<i>Les Nouvelles littéraires</i>) odpovedal:
+„Nie, nie som existencialista.“ Heidegger sa v <i>Liste o humanizme</i> od Sartrovej podoby existencializmu výslovne
+dištancoval. Slovo „existencialista“ preto používaj opatrne.
+</div>
+
+<div class="callout ink">
+<b>Napätie, o ktorom stojí za to premýšľať:</b> ak mi nič zvonka nehovorí, kým mám byť, odkiaľ beriem meradlo svojich
+rozhodnutí? A ak ho nemám, čo mi bráni robiť čokoľvek? („Ak Boh neexistuje, všetko je dovolené,“ hovorí Ivan
+Karamazov.)
+</div>
+</div>
+  <div class="foot"><div class="fp"><img src="../images/holub-kruh.png" alt=""></div>
+    <span><b>FilozofiaDenne</b> · Marko Marciano · www.filozofiadenne.sk</span>
+    <span class="n">2 / 13</span></div>
+</section>
+<section class="page inner">
+  <div class="head">
+    <div class="label">ŤAHÁK · EXISTENCIALIZMUS</div>
+    <div class="title">Osoby a časová os</div>
+    <div class="logo">FilozofiaDenne</div>
+    <div class="pg"><img src="../images/holub-kruh.png" alt=""></div>
+    <svg class="edge" viewBox="0 0 210 9" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 0 L0 4.95 L5.80 2.44 L11.59 6.10 L16.38 5.21 L21.17 5.20 L25.90 5.00 L30.63 4.17 L36.87 1.85 L43.10 4.34 L49.30 7.30 L55.50 4.44 L60.89 5.87 L66.29 7.04 L73.09 4.21 L79.90 7.13 L84.59 7.53 L89.27 4.96 L94.35 2.20 L99.43 5.02 L107.19 2.65 L114.96 5.88 L122.01 4.03 L129.07 5.78 L133.82 1.78 L138.57 4.70 L145.79 4.43 L153.01 5.04 L159.86 4.61 L166.70 4.99 L174.38 6.38 L182.05 4.82 L188.85 5.13 L195.65 6.81 L203.07 3.42 L210.00 7.14 L210 0 Z" fill="#161616"/></svg>
+  </div>
+  <div class="content">
+<p class="note">Slovo „existencializmus“ vzniká až spätne. Kierkegaard, Dostojevskij aj Nietzsche zomreli skôr, než sa
+hnutie sformovalo, preto ich v prednáške voláme <b>predchodcami</b>: otvorili dvere, ale cez prah neprešli.</p>
+<table class="t "><colgroup><col style="width:27%"><col style="width:17%"><col style="width:56%"></colgroup><thead><tr><th>OSOBA</th><th>ROKY</th><th>PREČO JE DÔLEŽITÁ</th></tr></thead><tbody><tr class="grp"><td colspan="3">PREDCHODCOVIA</td></tr><tr class=""><td><b>Søren Kierkegaard</b></td><td>1813–1855</td><td>Pýta sa, čo znamená stať sa sebou samým. Môžeš bezchybne vysvetliť kresťanské učenie, ale si ochotný aj podľa neho žiť? Vzťah jednotlivca k Bohu je pre neho zásadný. Nie je ateista ako Sartre.</td></tr><tr class="z"><td><b>Fiodor M. Dostojevskij</b></td><td>1821–1881</td><td><i>Zápisky z podzemia</i> (1864): človek koná proti vlastnému záujmu, aby si dokázal, že rozhoduje sám, a stane sa zajatcom svojho vzdoru. V <i>Bratoch Karamazovovcoch</i> zaznie: „Ak Boh neexistuje, všetko je dovolené.“</td></tr><tr class=""><td><b>Friedrich Nietzsche</b></td><td>1844–1900</td><td>Smrť Boha otvára otázku, odkiaľ majú hodnoty záväznosť. Cez dvere existencializmu podľa prednášky celkom neprešiel: otvorené zostáva, či k človeku patrí nejaká podstata.</td></tr><tr class="grp"><td colspan="3">MOST</td></tr><tr class=""><td><b>Martin Heidegger</b></td><td>1889–1976</td><td><i>Bytie a čas</i> (1927): sme vrhnutí do sveta, žijeme s druhými a vieme o svojej konečnosti. Odtiaľ pochádza veľká časť Sartrovho slovníka. Od Sartra sa dištancoval. Podporoval nacizmus.</td></tr><tr class="grp"><td colspan="3">FRANCÚZSKE HNUTIE</td></tr><tr class=""><td><b>Jean-Paul Sartre</b></td><td>1905–1980</td><td>„Existencia predchádza esenciu.“ Radikálna sloboda, projekt, zlá viera. Prednáška <i>Existencializmus je humanizmus</i> (1945).</td></tr><tr class="z"><td><b>Simone de Beauvoir</b></td><td>1908–1986</td><td><i>Etika dvojznačnosti</i> (1947), <i>Druhé pohlavie</i> (1949). Sloboda v konkrétnych materiálnych a spoločenských podmienkach, sloboda svoja aj druhých.</td></tr><tr class=""><td><b>Albert Camus</b></td><td>1913–1960</td><td><i>Cudzinec</i> a <i>Mýtus o Sizyfovi</i> (1942), <i>Človek revoltujúci</i> (1951). Absurdno, vzbura, život bez odvolania. Nobelova cena za literatúru 1957. Označenie existencialista odmietal.</td></tr><tr class="grp"><td colspan="3">ĎALŠIE MENÁ Z PREDNÁŠKY</td></tr><tr class=""><td><b>Aristoteles</b></td><td>384–322 pred n. l.</td><td>Protipól: človek má funkciu (rozumová činnosť) a podľa toho, ako ju plní, sa meria jeho znamenitosť.</td></tr><tr class="z"><td><b>Karl Popper</b></td><td>1902–1994</td><td>V <i>Otvorenej spoločnosti a jej nepriateľoch</i> (1945) kritizuje nejasné písanie, vrátane Heideggera. Jasnosť je podľa neho morálna povinnosť intelektuálov.</td></tr><tr class=""><td><b>Saul Bellow</b></td><td>1915–2005</td><td>Americký spisovateľ, Nobelova cena 1976. Novela <i>Seize the Day</i> (1956). Nie je existencialista, ale rieši príbuzné otázky.</td></tr><tr class="z"><td><b>Charles Taylor</b></td><td>nar. 1931</td><td>Kanadský filozof: človek je bytosť, ktorá interpretuje samu seba.</td></tr></tbody></table>
+</div>
+  <div class="foot"><div class="fp"><img src="../images/holub-kruh.png" alt=""></div>
+    <span><b>FilozofiaDenne</b> · Marko Marciano · www.filozofiadenne.sk</span>
+    <span class="n">3 / 13</span></div>
+</section>
+<section class="page inner">
+  <div class="head">
+    <div class="label">ŤAHÁK · EXISTENCIALIZMUS</div>
+    <div class="title">Slovníček pojmov I.: Sartre a Heidegger</div>
+    <div class="logo">FilozofiaDenne</div>
+    <div class="pg"><img src="../images/holub-kruh.png" alt=""></div>
+    <svg class="edge" viewBox="0 0 210 9" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 0 L0 4.95 L5.80 2.44 L11.59 6.10 L16.38 5.21 L21.17 5.20 L25.90 5.00 L30.63 4.17 L36.87 1.85 L43.10 4.34 L49.30 7.30 L55.50 4.44 L60.89 5.87 L66.29 7.04 L73.09 4.21 L79.90 7.13 L84.59 7.53 L89.27 4.96 L94.35 2.20 L99.43 5.02 L107.19 2.65 L114.96 5.88 L122.01 4.03 L129.07 5.78 L133.82 1.78 L138.57 4.70 L145.79 4.43 L153.01 5.04 L159.86 4.61 L166.70 4.99 L174.38 6.38 L182.05 4.82 L188.85 5.13 L195.65 6.81 L203.07 3.42 L210.00 7.14 L210 0 Z" fill="#161616"/></svg>
+  </div>
+  <div class="content">
+<p class="note"><span class="star">★</span> = pojem alebo výklad navyše, ktorý v prednáške nezaznel alebo zaznel bez vysvetlenia.
+Originály sú francúzske (Sartre, Camus, Beauvoir) a nemecké (Heidegger).</p>
+<table class="t "><colgroup><col style="width:25%"><col style="width:22%"><col style="width:53%"></colgroup><thead><tr><th>POJEM</th><th>ORIGINÁL</th><th>VYSVETLENIE</th></tr></thead><tbody><tr class="grp"><td colspan="3">ZÁKLADNÁ DVOJICA</td></tr><tr class=""><td><b>existencia a esencia</b></td><td><i>lat. existentia, essentia</i></td><td>Existencia: že človek jestvuje, že sa ocitol vo svete. Esencia: čo človek je, jeho podstata a funkcia. Podľa Aristotela esencia (rozum) určuje, ako žiť dobre.</td></tr><tr class="z"><td><b>existencia predchádza esenciu</b></td><td><i>l’existence précède l’essence</i></td><td>Sartrovo heslo. Nemáme vopred danú podstatu ani funkciu. Biologické vlastnosti máme, ale pre to, kým budeme, nie sú podstatné.</td></tr><tr class=""><td><b>bytie osebe a bytie pre seba</b> <span class="star">★</span></td><td><i>être-en-soi, être-pour-soi</i></td><td>Rozlíšenie, ktorým Sartre vyjadruje slobodu. Bytie vecí je hotové. Bytie vedomia hotové nie je: vzťahuje sa k sebe a môže sa prekračovať.</td></tr><tr class="grp"><td colspan="3">SLOBODA A ZODPOVEDNOSŤ</td></tr><tr class=""><td><b>sloboda</b></td><td><i>liberté</i></td><td>Radikálna: nič mimo mňa ani vo mne mi nepredpisuje, čo mám robiť. Neznamená, že môžem čokoľvek, hranice jej kladie fakticita.</td></tr><tr class="z"><td><b>odsúdený na slobodu</b></td><td><i>condamné à être libre</i></td><td>Sartre, <i>Existencializmus je humanizmus</i> (1945). Slobody sa nezbavím a za rozhodnutia nesiem zodpovednosť, aj keď sa rozhodnem nerozhodnúť.</td></tr><tr class=""><td><b>projekt</b></td><td><i>projet</i></td><td>Cieľ, do ktorého sa púšťam (titul, práca, kariéra). Čo mám robiť, vyplýva z projektu, ale projekt som si zvolil ja.</td></tr><tr class="z"><td><b>zlá viera, sebaklam</b></td><td><i>mauvaise foi</i></td><td>Zakrývanie vlastnej slobody pred sebou samým: „Nemal som inú možnosť. Som zamestnanec, vojak, úradník, iba plním svoju úlohu.“</td></tr><tr class=""><td><b>úzkosť</b></td><td><i>angoisse, nem. Angst</i></td><td>Skúsenosť slobody a neistoty rozhodnutia. Hovorí o nej už Kierkegaard.</td></tr><tr class="grp"><td colspan="3">HEIDEGGER A JEHO DEDIČSTVO</td></tr><tr class=""><td><b>Dasein</b> <span class="star">★</span></td><td><i>Dasein</i></td><td>Heideggerov názov pre ľudskú existenciu. Doslova „tu-bytie“: bytosť, ktorej ide o jej vlastné bytie.</td></tr><tr class="z"><td><b>vrhnutosť</b></td><td><i>Geworfenheit</i></td><td>Som vrhnutý do sveta: miesto, čas a okolnosti narodenia nemám vo svojej moci (ani to, že žijem v 21. storočí a som Slovák, či Talian).</td></tr><tr class=""><td><b>fakticita</b></td><td><i>Faktizität, facticité</i></td><td>To, čo je dané a nezmeniteľné: minulosť, okolnosti, fyzické predmety vo svete. Samotným želaním ich nezmením.</td></tr><tr class="z"><td><b>prekračovanie</b> <span class="star">★</span></td><td><i>dépassement, transcendencia</i></td><td>Schopnosť presiahnuť súčasný stav vlastnými možnosťami a rozhodnutiami. Napätie fakticita a prekračovanie je jadrom Sartrovej slobody.</td></tr><tr class=""><td><b>odcudzenie</b></td><td><i>–</i></td><td>Pocit, že som svetu cudzí, že som v ňom cudzinec. Nie je to marxistické odcudzenie práce, ide o odcudzenie svetu ako celku.</td></tr><tr class="z"><td><b>človek interpretuje seba</b></td><td><i>self-interpreting animal</i> (Ch. Taylor)</td><td>Dvaja tridsiatnici bez partnera a bývania: pre jedného zlyhanie, pre druhého sloboda. Interpretácia spoluvytvára to, kým som.</td></tr></tbody></table>
+</div>
+  <div class="foot"><div class="fp"><img src="../images/holub-kruh.png" alt=""></div>
+    <span><b>FilozofiaDenne</b> · Marko Marciano · www.filozofiadenne.sk</span>
+    <span class="n">4 / 13</span></div>
+</section>
+<section class="page inner">
+  <div class="head">
+    <div class="label">ŤAHÁK · EXISTENCIALIZMUS</div>
+    <div class="title">Slovníček pojmov II.: Camus a Beauvoir</div>
+    <div class="logo">FilozofiaDenne</div>
+    <div class="pg"><img src="../images/holub-kruh.png" alt=""></div>
+    <svg class="edge" viewBox="0 0 210 9" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 0 L0 4.95 L5.80 2.44 L11.59 6.10 L16.38 5.21 L21.17 5.20 L25.90 5.00 L30.63 4.17 L36.87 1.85 L43.10 4.34 L49.30 7.30 L55.50 4.44 L60.89 5.87 L66.29 7.04 L73.09 4.21 L79.90 7.13 L84.59 7.53 L89.27 4.96 L94.35 2.20 L99.43 5.02 L107.19 2.65 L114.96 5.88 L122.01 4.03 L129.07 5.78 L133.82 1.78 L138.57 4.70 L145.79 4.43 L153.01 5.04 L159.86 4.61 L166.70 4.99 L174.38 6.38 L182.05 4.82 L188.85 5.13 L195.65 6.81 L203.07 3.42 L210.00 7.14 L210 0 Z" fill="#161616"/></svg>
+  </div>
+  <div class="content">
+<table class="t "><colgroup><col style="width:25%"><col style="width:22%"><col style="width:53%"></colgroup><thead><tr><th>POJEM</th><th>ORIGINÁL</th><th>VYSVETLENIE</th></tr></thead><tbody><tr class="grp"><td colspan="3">CAMUS: ABSURDNO A JEHO TRI DÔSLEDKY</td></tr><tr class=""><td><b>absurdno</b></td><td><i>l’absurde</i></td><td>Napätie medzi ľudskou túžbou po zmysle a mlčaním sveta. Nie je len vo svete ani len v človeku, ale v ich stretnutí. Neznamená, že nič nemá hodnotu.</td></tr><tr class="z"><td><b>múry absurdna</b></td><td><i>–</i></td><td>Situácie, v ktorých absurdno zažívame: unavená rutina („Prečo to robím?“), vec vytrhnutá z kontextu, neschopnosť porozumieť.</td></tr><tr class=""><td><b>vzbura</b></td><td><i>la révolte</i></td><td>Prvý dôsledok. Žiť ďalej napriek vedomiu absurdna: bez rezignácie a bez útechy z metafyziky či náboženstva.</td></tr><tr class="z"><td><b>sloboda</b></td><td><i>la liberté</i></td><td>Druhý dôsledok. Prestať podriaďovať prítomnosť hypotetickej budúcnosti („začnem skutočne žiť, keď…“).</td></tr><tr class=""><td><b>vášeň</b></td><td><i>la passion</i></td><td>Tretí dôsledok. Žiť s čo najväčším vedomím toho, že žijem: intenzita a množstvo prežívaných skúseností.</td></tr><tr class="grp"><td colspan="3">CAMUS: ĎALŠIE POJMY</td></tr><tr class=""><td><b>žiť bez odvolania</b></td><td><i>vivre sans appel</i></td><td>Žiť bez prísľubu, že utrpenie bude raz odmenené vyšším plánom. Dá sa milovať, tvoriť a pracovať aj tak?</td></tr><tr class="z"><td><b>filozofická samovražda</b></td><td><i>le suicide philosophique</i></td><td>Myslenie, ktoré najprv dôsledne odhalí hranice rozumu a potom ich prekročí vierou alebo metafyzikou (Camusova výhrada voči Kierkegaardovi). Camus zostáva pri skúsenosti a rozume.</td></tr><tr class=""><td><b>Sizyfos</b></td><td><i>gr. Σίσυφος</i></td><td>Odsúdený valiť balvan, ktorý sa vždy skotúľa späť. „Musíme si predstaviť Sizyfa šťastného.“ Rozhodujúci je okamih zostupu, keď si je vedomý svojho osudu.</td></tr><tr class="z"><td><b>nežná ľahostajnosť sveta</b></td><td><i>la tendre indifférence du monde</i></td><td>Záver <i>Cudzinca</i>. Vesmír je k nám ľahostajný, no práve preto sa nám nesnaží ublížiť ani nás trestať. Otvára možnosť zmierenia a šťastia.</td></tr><tr class="grp"><td colspan="3">BEAUVOIR</td></tr><tr class=""><td><b>dvojznačnosť</b></td><td><i>ambiguïté</i></td><td><i>Etika dvojznačnosti</i> (1947): človek je slobodný subjekt, ale zároveň telesný, zraniteľný, konečný a závislý od druhých.</td></tr><tr class="z"><td><b>chcieť slobodu druhých</b></td><td><i>–</i></td><td>Nemôžem dôsledne chcieť vlastnú slobodu a súčasne vedome potláčať slobodu iných.</td></tr><tr class=""><td><b>podmienky slobody</b></td><td><i>–</i></td><td><i>Druhé pohlavie</i> (1949): výchova, práca, ekonomická závislosť a očakávania spoločnosti formujú možnosti, ktoré sa človeku skutočne otvárajú.</td></tr><tr class="grp"><td colspan="3">ĎALŠIE POJMY Z PREDNÁŠKY</td></tr><tr class=""><td><b>smrť Boha</b></td><td><i>nem. Gott ist tot</i></td><td>Nietzsche. Nie je to doslovné tvrdenie: otvára otázku, kde majú hodnoty záväznosť, ak sa otriasla dôvera v ich základy.</td></tr><tr class="z"><td><b>učitelia reality</b></td><td><i>–</i></td><td>Bellow. Ľudia presvedčení, že pochopili svet aj ľudskú prirodzenosť a vedia, ako máš žiť (v novele doktor Tamkin). Prirovnáva ich k človeku, ktorý opravuje zrkadlá kladivom.</td></tr><tr class=""><td><b>carpe diem</b></td><td><i>lat.</i></td><td>Horácius: „Carpe diem, quam minimum credula postero“, teda využi dnešný deň a čo najmenej sa spoliehaj na zajtrajšok. Odtiaľ názov Bellowovej novely.</td></tr></tbody></table>
+</div>
+  <div class="foot"><div class="fp"><img src="../images/holub-kruh.png" alt=""></div>
+    <span><b>FilozofiaDenne</b> · Marko Marciano · www.filozofiadenne.sk</span>
+    <span class="n">5 / 13</span></div>
+</section>
+<section class="page inner">
+  <div class="head">
+    <div class="label">ŤAHÁK · EXISTENCIALIZMUS</div>
+    <div class="title">Hlavné hlasy: kto čo hovorí</div>
+    <div class="logo">FilozofiaDenne</div>
+    <div class="pg"><img src="../images/holub-kruh.png" alt=""></div>
+    <svg class="edge" viewBox="0 0 210 9" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 0 L0 4.95 L5.80 2.44 L11.59 6.10 L16.38 5.21 L21.17 5.20 L25.90 5.00 L30.63 4.17 L36.87 1.85 L43.10 4.34 L49.30 7.30 L55.50 4.44 L60.89 5.87 L66.29 7.04 L73.09 4.21 L79.90 7.13 L84.59 7.53 L89.27 4.96 L94.35 2.20 L99.43 5.02 L107.19 2.65 L114.96 5.88 L122.01 4.03 L129.07 5.78 L133.82 1.78 L138.57 4.70 L145.79 4.43 L153.01 5.04 L159.86 4.61 L166.70 4.99 L174.38 6.38 L182.05 4.82 L188.85 5.13 L195.65 6.81 L203.07 3.42 L210.00 7.14 L210 0 Z" fill="#161616"/></svg>
+  </div>
+  <div class="content">
+<p class="note">Tabuľka zjednodušuje. Slúži na orientáciu, nie ako náhrada za texty. Pri Heideggerovi ide o širšiu
+otázku zmyslu bytia, nie o návod na život.</p>
+<table class="t cmp"><colgroup><col style="width:14%"><col style="width:21.5%"><col style="width:21.5%"><col style="width:21.5%"><col style="width:21.5%"></colgroup><thead><tr><th></th><th>SARTRE</th><th>CAMUS</th><th>HEIDEGGER</th><th>BEAUVOIR</th></tr></thead><tbody><tr class=""><td><b>Základná otázka</b></td><td>Čo urobím so slobodou, ktorú mám?</td><td>Má život zmysel, keď svet mlčí?</td><td>Čo znamená byť a vedieť o svojej konečnosti?</td><td>Ako chcieť vlastnú slobodu aj slobodu druhých?</td></tr><tr class="z"><td><b>Podstata človeka</b></td><td>Žiadna daná. Existencia predchádza esenciu.</td><td>Svet nemá zmysel sám osebe. Zmysel mu dávame my.</td><td>Podstata nehrá rolu. Sme vrhnutí do sveta.</td><td>Sloboda aj telesnosť a závislosť: dvojznačnosť.</td></tr><tr class=""><td><b>Sloboda</b></td><td>Radikálna. Sme na ňu odsúdení.</td><td>Plynie z vedomia konečnosti: neodkladať život na „potom“.</td><td>Má hranice v tom, že sme vrhnutí do sveta.</td><td>Viazaná na materiálne a spoločenské podmienky.</td></tr><tr class="z"><td><b>Odpoveď</b></td><td>Zmysel si tvorím projektmi a nesiem za ne zodpovednosť.</td><td>Vzbura, sloboda, vášeň. Žiť bez odvolania.</td><td>Nie je návodom. Otvára otázku zmyslu bytia.</td><td>Pýtať sa, čo svojimi rozhodnutiami druhým umožňujem a čo im znemožňujem.</td></tr><tr class=""><td><b>Nálepka „existencialista“</b></td><td>Prijíma, hnutie vedie.</td><td>„Nie, nie som existencialista.“ (1945)</td><td>V Liste o humanizme sa dištancuje.</td><td>Patrí k hlavným predstaviteľom.</td></tr><tr class="z"><td><b>Kde začať</b></td><td><i>Existencializmus je humanizmus</i></td><td><i>Mýtus o Sizyfovi</i>, <i>Cudzinec</i></td><td><i>Bytie a čas</i> (náročné)</td><td><i>Etika dvojznačnosti</i></td></tr></tbody></table>
+
+<h2>Aristoteles a Sartre: stručný protiklad <small>(nad rámec prednášky)</small></h2>
+<table class="t cmp"><colgroup><col style="width:18%"><col style="width:41%"><col style="width:41%"></colgroup><thead><tr><th></th><th>ARISTOTELES</th><th>SARTRE</th></tr></thead><tbody><tr class=""><td><b>Čo je človek</b></td><td>Bytosť s funkciou: rozumová činnosť, dlhodobé plánovanie.</td><td>Bytosť bez vopred danej funkcie.</td></tr><tr class="z"><td><b>Dobrý život</b></td><td>Dobre plniť svoju funkciu, rozvíjať svoju znamenitosť.</td><td>Určujem si ho sám svojimi projektmi.</td></tr><tr class=""><td><b>Meradlo správania</b></td><td>V ľudskej podstate, nezávisle od náboženstva.</td><td>Mimo mňa žiadne. Zodpovednosť nesiem ja.</td></tr></tbody></table>
+
+<div class="callout red">
+<b>Kierkegaard a Camus.</b> Kierkegaard dôsledne odhalí hranice ľudského rozumu a paradoxy existencie a potom pre
+ne nájde miesto vo viere. Camus takýto krok odmieta a nazýva ho „filozofickou samovraždou“. Rozchádzajú sa v tom,
+o čo sa môžeme pri voľbe oprieť, nie v otázke samotnej.
+</div>
+</div>
+  <div class="foot"><div class="fp"><img src="../images/holub-kruh.png" alt=""></div>
+    <span><b>FilozofiaDenne</b> · Marko Marciano · www.filozofiadenne.sk</span>
+    <span class="n">6 / 13</span></div>
+</section>
+<section class="page inner">
+  <div class="head">
+    <div class="label">ŤAHÁK · EXISTENCIALIZMUS</div>
+    <div class="title">Camus: absurdno, vzbura a Sizyfos</div>
+    <div class="logo">FilozofiaDenne</div>
+    <div class="pg"><img src="../images/holub-kruh.png" alt=""></div>
+    <svg class="edge" viewBox="0 0 210 9" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 0 L0 4.95 L5.80 2.44 L11.59 6.10 L16.38 5.21 L21.17 5.20 L25.90 5.00 L30.63 4.17 L36.87 1.85 L43.10 4.34 L49.30 7.30 L55.50 4.44 L60.89 5.87 L66.29 7.04 L73.09 4.21 L79.90 7.13 L84.59 7.53 L89.27 4.96 L94.35 2.20 L99.43 5.02 L107.19 2.65 L114.96 5.88 L122.01 4.03 L129.07 5.78 L133.82 1.78 L138.57 4.70 L145.79 4.43 L153.01 5.04 L159.86 4.61 L166.70 4.99 L174.38 6.38 L182.05 4.82 L188.85 5.13 L195.65 6.81 L203.07 3.42 L210.00 7.14 L210 0 Z" fill="#161616"/></svg>
+  </div>
+  <div class="content">
+<h2>Ako vzniká absurdno</h2>
+<div class="eq">
+  <div class="eqb"><div class="k">ČLOVEK</div><b>túži po zmysle</b><span>poriadku, zrozumiteľnosti, odpovediach</span></div>
+  <div class="eqo">+</div>
+  <div class="eqb"><div class="k">SVET</div><b>mlčí</b><span>na naše otázky neodpovedá</span></div>
+  <div class="eqo">=</div>
+  <div class="eqb dk"><div class="k">ABSURDNO</div><b>napätie medzi nimi</b><span>nie nezmyselnosť všetkého</span></div>
+</div>
+
+<h2>Tri odpovede na absurdno</h2>
+<table class="t "><colgroup><col style="width:17%"><col style="width:58%"><col style="width:25%"></colgroup><thead><tr><th>ODPOVEĎ</th><th>AKO VYZERÁ</th><th>CAMUSOV POSTOJ</th></tr></thead><tbody><tr class=""><td><b>Rezignácia</b></td><td>Vzdať sa a neodpovedať na priepasť medzi túžbou po zmysle a mlčaním sveta.</td><td>Odmieta.</td></tr><tr class="z"><td><b>Skok</b></td><td>Preklenúť priepasť metafyzickou alebo náboženskou istotou (Kierkegaard).</td><td>Odmieta: „filozofická samovražda“.</td></tr><tr class=""><td><b>Vzbura</b></td><td>Žiť ďalej, vedome, každý deň znova vstupovať do konfrontácie so svetom a nenahovárať si, že ju raz vyriešime.</td><td>Jeho odpoveď.</td></tr></tbody></table>
+
+<h2>Tri dôsledky absurdna</h2>
+<div class="cards c3">
+  <div class="card"><div class="k">1 · VZBURA</div><div class="h">la révolte</div>
+    <div class="d">Žiť napriek vedomiu absurdna. Bez rezignácie, bez útechy.</div></div>
+  <div class="card"><div class="k">2 · SLOBODA</div><div class="h">la liberté</div>
+    <div class="d">Neodkladať život na „potom“. Čo ak sa toho okamihu nedožijeme?</div></div>
+  <div class="card dark"><div class="k">3 · VÁŠEŇ</div><div class="h">la passion</div>
+    <div class="d">Žiť s čo najväčším vedomím toho, že žijem.</div></div>
+</div>
+
+<h2>Prečo si máme predstaviť Sizyfa šťastného</h2>
+<p>Čo je na treste najhoršie? Nie fyzická námaha. Keby Sizyfos každý deň vytlačil na kopec jeden balvan a po rokoch
+z nich postavil chrám, námaha by bola rovnaká, ale on by za sebou videl výsledok. Trest spočíva v tom, že bohovia ho
+o túto možnosť pripravili. Camusa zaujíma okamih <b>zostupu</b>: balvan sa skotúľal, Sizyfos kráča späť, vie všetko
+o svojom osude a nemá nádej na vykúpenie. Práve vedomie osudu mu podľa Camusa dáva prevahu nad ním. Bohovia
+rozhodnú, čo bude robiť, ale nie, aký postoj k tomu zaujme.</p>
+
+<div class="callout ink">
+<b>Nie je to motivačný slogan.</b> Predstav si zamestnávateľa, ktorý ti za dvanásť hodín práce v zlých podmienkach
+prinesie Camusovu knihu a povie ti, aby si si predstavil Sizyfa šťastného. Existuje rozdiel medzi okolnosťami
+ľudského údelu a okolnosťami, ktoré sme si ako spoločnosť vytvorili a môžeme ich zmeniť. Camusova vzbura má aj
+spoločenský a politický rozmer (<i>Človek revoltujúci</i>, 1951).
+</div>
+</div>
+  <div class="foot"><div class="fp"><img src="../images/holub-kruh.png" alt=""></div>
+    <span><b>FilozofiaDenne</b> · Marko Marciano · www.filozofiadenne.sk</span>
+    <span class="n">7 / 13</span></div>
+</section>
+<section class="page inner">
+  <div class="head">
+    <div class="label">ŤAHÁK · EXISTENCIALIZMUS</div>
+    <div class="title">Príklady z prednášky</div>
+    <div class="logo">FilozofiaDenne</div>
+    <div class="pg"><img src="../images/holub-kruh.png" alt=""></div>
+    <svg class="edge" viewBox="0 0 210 9" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 0 L0 4.95 L5.80 2.44 L11.59 6.10 L16.38 5.21 L21.17 5.20 L25.90 5.00 L30.63 4.17 L36.87 1.85 L43.10 4.34 L49.30 7.30 L55.50 4.44 L60.89 5.87 L66.29 7.04 L73.09 4.21 L79.90 7.13 L84.59 7.53 L89.27 4.96 L94.35 2.20 L99.43 5.02 L107.19 2.65 L114.96 5.88 L122.01 4.03 L129.07 5.78 L133.82 1.78 L138.57 4.70 L145.79 4.43 L153.01 5.04 L159.86 4.61 L166.70 4.99 L174.38 6.38 L182.05 4.82 L188.85 5.13 L195.65 6.81 L203.07 3.42 L210.00 7.14 L210 0 Z" fill="#161616"/></svg>
+  </div>
+  <div class="content">
+<div class="callout red">Táto strana prezrádza záver románu <i>Cudzinec</i>. Ak ho plánuješ čítať, vráť sa sem
+neskôr.</div>
+
+<h2>Sartrov študent: zostať, alebo odísť?</h2>
+<p>Počas vojny sa na Sartra obrátil študent. Brat mu padol v boji proti Nemcom, otec inklinoval ku kolaborácii a
+matka zostala takmer sama.</p>
+<table class="t cmp"><colgroup><col style="width:50%"><col style="width:50%"></colgroup><thead><tr><th>ZOSTAŤ VO FRANCÚZSKU</th><th>ODÍSŤ DO ANGLICKA</th></tr></thead><tbody><tr class=""><td>Starať sa o matku, ktorej môže pomôcť bezprostredne.</td><td>Pripojiť sa k Slobodným francúzskym silám a bojovať proti nacizmu.</td></tr><tr class="z"><td><b>Kresťanská morálka:</b> miluj blížneho. Kto je tu blížny, matka, alebo ľudia, ktorých môže oslobodiť?</td><td><b>Kant:</b> ani všeobecná zásada podľa Sartra jednoznačne neurčí, ktorej povinnosti dať prednosť.</td></tr><tr class=""><td><b>Rada profesora:</b> už výber poradcu ovplyvňuje, akú odpoveď dostaneš. Aj to je rozhodnutie.</td><td><b>Sartrova odpoveď:</b> si slobodný, musíš sa rozhodnúť a svojou voľbou si cestu vytvoríš.</td></tr></tbody></table>
+<p class="cap">Môžeš poznať Aristotela, Kanta, stoikov, utilitarizmus aj kresťanskú morálku a stále sa môžeš ocitnúť
+v situácii, v ktorej ti žiadna z nich nedá istotu, že si sa rozhodol správne.</p>
+
+<h2>Dva pohreby: Meursault a Tommy Wilhelm</h2>
+<table class="t cmp"><colgroup><col style="width:15%"><col style="width:42.5%"><col style="width:42.5%"></colgroup><thead><tr><th></th><th>CAMUS: <i>CUDZINEC</i> (1942)</th><th>BELLOW: <i>SEIZE THE DAY</i> (1956)</th></tr></thead><tbody><tr class=""><td><b>Pohreb</b></td><td>Vlastnej matky.</td><td>Úplne cudzieho človeka.</td></tr><tr class="z"><td><b>Správanie</b></td><td>Neplače, pije kávu, fajčí. Na druhý deň ide plávať a do kina na komédiu.</td><td>Plače tak intenzívne, že si ostatní myslia, že mu zosnulý bol mimoriadne blízky.</td></tr><tr class=""><td><b>Čo z toho vyvodia druhí</b></td><td>Že svoju matku nemiloval. Pred súdom sa veľká pozornosť venuje jeho správaniu na pohrebe.</td><td>Že zosnulého nesmierne miloval.</td></tr><tr class="z"><td><b>Skutočnosť</b></td><td>Nevieme, čo prežíva. Vonkajší prejav nás klame.</td><td>Plače nad svojím životom? Nad vzťahom s otcom? Nad všetkým naraz? Zvonka sa to nedá vyčítať.</td></tr><tr class=""><td><b>Záver</b></td><td>Odsúdený na smrť. Kňazovi odmietne útechu, uvedomí si svoju smrteľnosť, otvorí sa nežnej ľahostajnosti sveta a zmieri sa.</td><td>Plač nad cudzím mŕtvym. Jedna z interpretácií: v ňom rozpoznáva niečo, čo máme spoločné všetci.</td></tr><tr class="z"><td><b>Čo si všimnúť</b></td><td>Zastrelený Arab zostáva bez mena. Venujeme pozornosť svetu vraha, o obeti vieme takmer nič (ako pri true crime).</td><td>Doktor Tamkin, „učiteľ reality“. Dnes by mal účet na Instagrame a online kurz o zmene života za tridsať dní.</td></tr></tbody></table>
+
+<div class="callout ink">
+<b>Voľba nie je rovnaká pre všetkých (Beauvoir).</b> Dvaja osemnásťroční sa môžu formálne rozhodnúť študovať. Jeden
+má zaplatené ubytovanie a knihy, druhý pracuje a stará sa o súrodenca. Má ich sloboda rovnakú podobu? A ak brat
+môže odísť za prácou preto, že sa sestra postará o rodiča, čo to hovorí o jeho slobode?
+</div>
+</div>
+  <div class="foot"><div class="fp"><img src="../images/holub-kruh.png" alt=""></div>
+    <span><b>FilozofiaDenne</b> · Marko Marciano · www.filozofiadenne.sk</span>
+    <span class="n">8 / 13</span></div>
+</section>
+<section class="page inner">
+  <div class="head">
+    <div class="label">ŤAHÁK · EXISTENCIALIZMUS</div>
+    <div class="title">Mýty a skutočnosť</div>
+    <div class="logo">FilozofiaDenne</div>
+    <div class="pg"><img src="../images/holub-kruh.png" alt=""></div>
+    <svg class="edge" viewBox="0 0 210 9" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 0 L0 4.95 L5.80 2.44 L11.59 6.10 L16.38 5.21 L21.17 5.20 L25.90 5.00 L30.63 4.17 L36.87 1.85 L43.10 4.34 L49.30 7.30 L55.50 4.44 L60.89 5.87 L66.29 7.04 L73.09 4.21 L79.90 7.13 L84.59 7.53 L89.27 4.96 L94.35 2.20 L99.43 5.02 L107.19 2.65 L114.96 5.88 L122.01 4.03 L129.07 5.78 L133.82 1.78 L138.57 4.70 L145.79 4.43 L153.01 5.04 L159.86 4.61 L166.70 4.99 L174.38 6.38 L182.05 4.82 L188.85 5.13 L195.65 6.81 L203.07 3.42 L210.00 7.14 L210 0 Z" fill="#161616"/></svg>
+  </div>
+  <div class="content">
+<table class="t "><colgroup><col style="width:38%"><col style="width:62%"></colgroup><thead><tr><th>POPULÁRNE TVRDENIE</th><th>AKO TO VYZERÁ, KEĎ SA POZRIEME DO TEXTOV</th></tr></thead><tbody><tr class=""><td><b>„Existencializmus je jednotná škola.“</b></td><td>V užšom zmysle ide o hnutie (Sartre, Beauvoir), v širšom o príbuzné spôsoby uvažovania. V odpovediach sa autori rozchádzajú.</td></tr><tr class="z"><td><b>„Camus bol existencialista.“</b></td><td>Sám to v roku 1945 odmietol. S existencialistami ho spája otázka, nie odpoveď. Stretáva sa s nimi pri absurde a rozchádza sa pri viere a metafyzike.</td></tr><tr class=""><td><b>„Heidegger je to isté čo Sartre.“</b></td><td>Sartre preberá veľkú časť jeho slovníka, ale Heideggerovi išlo o širšiu otázku zmyslu bytia. V Liste o humanizme sa od Sartrovej podoby dištancoval.</td></tr><tr class="z"><td><b>„Boh je mŕtvy, a preto je všetko dovolené.“</b></td><td>„Všetko je dovolené“ je Ivanova formulácia z Dostojevského. Sartre z neho vyvodzuje zodpovednosť: odsúdený na slobodu.</td></tr><tr class=""><td><b>„Nietzsche to myslí doslova.“</b></td><td>Nie. Smrť Boha otvára otázku, odkiaľ majú hodnoty záväznosť, ak sa otriasla dôvera v ich základy.</td></tr><tr class="z"><td><b>„Sloboda znamená, že môžem byť, kým chcem.“</b></td><td>Sloboda má hranice: som vrhnutý do sveta, nemôžem napríklad zložiť <i>Bohemian Rhapsody</i>, lebo ju už niekto zložil.</td></tr><tr class=""><td><b>„Každý si môže za všetko, čo sa mu prihodilo.“</b></td><td>Beauvoir ukazuje, ako výchova, práca, ekonomická závislosť a očakávania spoločnosti formujú možnosti. Vytrhnutá z kontextu sa sloboda mení na motivačný slogan.</td></tr><tr class="z"><td><b>„Absurdno znamená, že nič nemá zmysel.“</b></td><td>Camus to nehovorí. Prečo by mala byť večnosť podmienkou hodnoty? Kniha sa dočíta, pieseň skončí, a predsa majú zmysel.</td></tr><tr class=""><td><b>„Camus je pesimista, ktorý radí samovraždu.“</b></td><td>Esej začína otázkou samovraždy, ale dospieva k pritakaniu životu: vzbura, sloboda, vášeň.</td></tr><tr class="z"><td><b>„Predstav si Sizyfa šťastného, a prestaň sa sťažovať.“</b></td><td>Camus rozlišuje údel človeka od okolností, ktoré sme si vytvorili a môžeme ich zmeniť.</td></tr><tr class=""><td><b>„Existencializmus je len francúzska móda 20. storočia.“</b></td><td>Hnutie je z 40. a 50. rokov, ale otázky si ľudia kládli dávno predtým, než ktokoľvek vyslovil slovo existencializmus.</td></tr></tbody></table>
+
+<div class="callout dark">
+<b>Zlaté pravidlo čítania</b><br>
+Buď opatrný pri každom, kto tvrdí, že má univerzálnu odpoveď na zmysel života a že ju dokáže rovnako dobre použiť na
+život každého z nás. Najmä keď sa ti ju snaží predať. Sto tridsaťročných ľudí je tritisíc rokov individuálnych
+skúseností. Jedna veta, kniha alebo ranná rutina ich nevyrieši.
+</div>
+</div>
+  <div class="foot"><div class="fp"><img src="../images/holub-kruh.png" alt=""></div>
+    <span><b>FilozofiaDenne</b> · Marko Marciano · www.filozofiadenne.sk</span>
+    <span class="n">9 / 13</span></div>
+</section>
+<section class="page inner">
+  <div class="head">
+    <div class="label">ŤAHÁK · EXISTENCIALIZMUS</div>
+    <div class="title">Odporúčaná literatúra I.: primárne texty</div>
+    <div class="logo">FilozofiaDenne</div>
+    <div class="pg"><img src="../images/holub-kruh.png" alt=""></div>
+    <svg class="edge" viewBox="0 0 210 9" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 0 L0 4.95 L5.80 2.44 L11.59 6.10 L16.38 5.21 L21.17 5.20 L25.90 5.00 L30.63 4.17 L36.87 1.85 L43.10 4.34 L49.30 7.30 L55.50 4.44 L60.89 5.87 L66.29 7.04 L73.09 4.21 L79.90 7.13 L84.59 7.53 L89.27 4.96 L94.35 2.20 L99.43 5.02 L107.19 2.65 L114.96 5.88 L122.01 4.03 L129.07 5.78 L133.82 1.78 L138.57 4.70 L145.79 4.43 L153.01 5.04 L159.86 4.61 L166.70 4.99 L174.38 6.38 L182.05 4.82 L188.85 5.13 L195.65 6.81 L203.07 3.42 L210.00 7.14 L210 0 Z" fill="#161616"/></svg>
+  </div>
+  <div class="content">
+<p class="note">Slovenské a české vydania si over v knižniciach a antikvariátoch, slovenské názvy sú orientačné.
+Pri iných textoch hľadaj anglické preklady (napr. edície Penguin Modern Classics, Vintage International, Oxford
+World’s Classics). <span class="star">★</span> = titul, ktorý v prednáške nezaznel.</p>
+
+<h2>1. Začni tu <small>(krátke a prístupné)</small></h2>
+<div class="lit"><div class="lt"><b>Albert Camus: Cudzinec</b> (<i>L’Étranger</i>, 1942)</div><div class="ld">Krátky román o Meursaultovi. Prečítaj ho skôr, než sa dostaneš k strane 8 tohto ťahaku (prezrádza záver).</div></div>
+<div class="lit"><div class="lt"><b>Albert Camus: Mýtus o Sizyfovi</b> (<i>Le Mythe de Sisyphe</i>, 1942)</div><div class="ld">Esej o absurde. Otvára otázkou, či má zmysel žiť, a končí Sizyfom šťastným.</div></div>
+<div class="lit"><div class="lt"><b>Jean-Paul Sartre: Existencializmus je humanizmus</b> (1945)</div><div class="ld">Prednáška, v ktorej zaznie „odsúdený na slobodu“ aj príklad so študentom. Najkratšia cesta k Sartrovi.</div></div>
+<div class="lit"><div class="lt"><b>Fiodor M. Dostojevskij: Zápisky z podzemia</b> (1864)</div><div class="ld">Človek, ktorý koná proti vlastnému záujmu, aby dokázal, že rozhoduje sám.</div></div>
+<div class="lit"><div class="lt"><b>Saul Bellow: Seize the Day</b> (1956)</div><div class="ld">Novela o Tommym Wilhelmovi a doktorovi Tamkinovi. Nie je existencialistická, ale rieši príbuzné otázky.</div></div>
+
+<h2>2. Hlbšie</h2>
+<div class="lit"><div class="lt"><b>Simone de Beauvoir: Etika dvojznačnosti</b> (1947)</div><div class="ld">Ako môžeme chcieť vlastnú slobodu a súčasne slobodu druhých.</div></div>
+<div class="lit"><div class="lt"><b>Simone de Beauvoir: Druhé pohlavie</b> (1949)</div><div class="ld">Ako výchova, práca, ekonomická závislosť a očakávania spoločnosti formujú možnosti žien.</div></div>
+<div class="lit"><div class="lt"><b>Albert Camus: Človek revoltujúci</b> (1951)</div><div class="ld">Sociálny a politický rozmer vzbury.</div></div>
+<div class="lit"><div class="lt"><b>Fiodor M. Dostojevskij: Bratia Karamazovovci</b></div><div class="ld">Ivan a príbeh o veľkom inkvizítorovi. Odtiaľ pochádza „Ak Boh neexistuje, všetko je dovolené“.</div></div>
+<div class="lit"><div class="lt"><b>Søren Kierkegaard: Bázeň a chvenie <span class="star">★</span></b> (1843)</div><div class="ld">Vzťah jednotlivca k Bohu u mysliteľa, s ktorým sa Camus polemicky stretáva.</div></div>
+<div class="lit"><div class="lt"><b>Friedrich Nietzsche: Mimo dobra a zla</b> (1886)</div><div class="ld">Otázka, ako určiť hodnotu všetkého nanovo. Spomína „fyziológiu hodnôt“.</div></div>
+<div class="lit"><div class="lt"><b>Friedrich Nietzsche: Radostná veda <span class="star">★</span></b> (1882)</div><div class="ld">Odtiaľ pochádza „Boh je mŕtvy“. Prečítaj aj kontext, nie len vetu.</div></div>
+<div class="lit"><div class="lt"><b>Jean-Paul Sartre: Bytie a ničota <span class="star">★</span></b> (1943)</div><div class="ld">Hlavné filozofické dielo. Rozlíšenie bytia osebe a pre seba. Náročné.</div></div>
+
+<h2>3. Náročné <small>(s kontextom)</small></h2>
+<div class="lit"><div class="lt"><b>Martin Heidegger: Bytie a čas</b> (1927)</div><div class="ld">Vrhnutosť, fakticita, vedomie konečnosti. Vlastná terminológia a stovky strán. Popper ho kritizoval za nejasnosť.</div></div>
+<div class="lit"><div class="lt"><b>Martin Heidegger: List o humanizme</b> (1946–47)</div><div class="ld">Výslovné dištancovanie od Sartra. Pri Heideggerovi pamätaj na jeho podporu nacizmu.</div></div>
+</div>
+  <div class="foot"><div class="fp"><img src="../images/holub-kruh.png" alt=""></div>
+    <span><b>FilozofiaDenne</b> · Marko Marciano · www.filozofiadenne.sk</span>
+    <span class="n">10 / 13</span></div>
+</section>
+<section class="page inner">
+  <div class="head">
+    <div class="label">ŤAHÁK · EXISTENCIALIZMUS</div>
+    <div class="title">Odporúčaná literatúra II.: odborná a online</div>
+    <div class="logo">FilozofiaDenne</div>
+    <div class="pg"><img src="../images/holub-kruh.png" alt=""></div>
+    <svg class="edge" viewBox="0 0 210 9" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 0 L0 4.95 L5.80 2.44 L11.59 6.10 L16.38 5.21 L21.17 5.20 L25.90 5.00 L30.63 4.17 L36.87 1.85 L43.10 4.34 L49.30 7.30 L55.50 4.44 L60.89 5.87 L66.29 7.04 L73.09 4.21 L79.90 7.13 L84.59 7.53 L89.27 4.96 L94.35 2.20 L99.43 5.02 L107.19 2.65 L114.96 5.88 L122.01 4.03 L129.07 5.78 L133.82 1.78 L138.57 4.70 L145.79 4.43 L153.01 5.04 L159.86 4.61 L166.70 4.99 L174.38 6.38 L182.05 4.82 L188.85 5.13 L195.65 6.81 L203.07 3.42 L210.00 7.14 L210 0 Z" fill="#161616"/></svg>
+  </div>
+  <div class="content">
+<h2>Úvody a štúdie</h2>
+<div class="lit"><div class="lt"><b>Thomas Flynn: Existentialism: A Very Short Introduction</b> (2006)</div><div class="ld">Stručný a zrozumiteľný prehľad hnutia a jeho tém.</div></div>
+<div class="lit"><div class="lt"><b>Sarah Bakewell: At the Existentialist Café</b> (2016)</div><div class="ld">Čitateľský úvod cez osudy Sartra, Beauvoir, Camusa, Heideggera a ďalších.</div></div>
+<div class="lit"><div class="lt"><b>Walter Kaufmann (ed.): Existentialism from Dostoevsky to Sartre</b> (1956)</div><div class="ld">Klasický výber textov od predchodcov po hnutie.</div></div>
+<div class="lit"><div class="lt"><b>Olivier Todd: Albert Camus: A Life</b> (angl. 1997)</div><div class="ld">Biografia, ktorá ukazuje, ako Camus meníl presvedčenia podľa toho, čo videl vo svete.</div></div>
+<div class="lit"><div class="lt"><b>Kate Kirkpatrick: Becoming Beauvoir: A Life</b> (2019)</div><div class="ld">Životopis, ktorý Beauvoir predstavuje ako samostatnú filozofku, nie ako Sartrovu spoločníčku.</div></div>
+<div class="lit"><div class="lt"><b>Thomas Nagel: The Absurd</b> (1971, esej)</div><div class="ld">Námietka k Camusovi: nemusí byť absurdné aj to, že túžime po zmysle?</div></div>
+<div class="lit"><div class="lt"><b>Charles Taylor: Self-Interpreting Animals</b> (1985, esej)</div><div class="ld">Človek ako bytosť, ktorá interpretuje samu seba.</div></div>
+
+<h2>Recepcia a súvislosti</h2>
+<div class="lit"><div class="lt"><b>Karl Popper: Otvorená spoločnosť a jej nepriatelia</b> (1945)</div><div class="ld">Kritika nejasného písania a „predstieranej hĺbky“. Kapitola 12 sa venuje aj Heideggerovi.</div></div>
+<div class="lit"><div class="lt"><b>Aristoteles: Nikomachova etika</b></div><div class="ld">Protipól: človek má funkciu a dobrý život je jej dobré plnenie.</div></div>
+
+<h2>Online (zadarmo)</h2>
+<ul class="online">
+<li><b>Stanford Encyclopedia of Philosophy</b> (plato.stanford.edu): heslá <i>Existentialism</i>, <i>Albert Camus</i>, <i>Jean-Paul Sartre</i>, <i>Simone de Beauvoir</i>, <i>Martin Heidegger</i>, <i>Søren Kierkegaard</i>.</li>
+<li><b>Internet Encyclopedia of Philosophy</b> (iep.utm.edu): heslo <i>Existentialism</i>.</li>
+<li><b>Nobelova cena</b> (nobelprize.org): Camus, 1957, „za jeho významnú literárnu produkciu, ktorá jasne a upriamenými očiami osvetľuje problémy ľudského svedomia v našich časoch“.</li>
+<li><b>FilozofiaDenne</b> (www.filozofiadenne.sk): krátke video o Nietzschem a ďalšie videá, články a prednášky zadarmo.</li>
+</ul>
+
+<div class="callout ink">
+<b>Poznámka:</b> Camusova veta o šťastnom Sizyfovi sa dnes šíri na motivačných stránkach, kde sa jej pôvodný
+filozofický význam často stráca. Čítaj ju v kontexte celej eseje.
+</div>
+</div>
+  <div class="foot"><div class="fp"><img src="../images/holub-kruh.png" alt=""></div>
+    <span><b>FilozofiaDenne</b> · Marko Marciano · www.filozofiadenne.sk</span>
+    <span class="n">11 / 13</span></div>
+</section>
+<section class="page inner">
+  <div class="head">
+    <div class="label">ŤAHÁK · EXISTENCIALIZMUS</div>
+    <div class="title">Ako študovať a o čom premýšľať</div>
+    <div class="logo">FilozofiaDenne</div>
+    <div class="pg"><img src="../images/holub-kruh.png" alt=""></div>
+    <svg class="edge" viewBox="0 0 210 9" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 0 L0 4.95 L5.80 2.44 L11.59 6.10 L16.38 5.21 L21.17 5.20 L25.90 5.00 L30.63 4.17 L36.87 1.85 L43.10 4.34 L49.30 7.30 L55.50 4.44 L60.89 5.87 L66.29 7.04 L73.09 4.21 L79.90 7.13 L84.59 7.53 L89.27 4.96 L94.35 2.20 L99.43 5.02 L107.19 2.65 L114.96 5.88 L122.01 4.03 L129.07 5.78 L133.82 1.78 L138.57 4.70 L145.79 4.43 L153.01 5.04 L159.86 4.61 L166.70 4.99 L174.38 6.38 L182.05 4.82 L188.85 5.13 L195.65 6.81 L203.07 3.42 L210.00 7.14 L210 0 Z" fill="#161616"/></svg>
+  </div>
+  <div class="content">
+<h2>Ako čítať existencialistický text: päť krokov</h2>
+<ol class="theses">
+<li><b>Zisti žáner a komu je určený.</b> <i>Mýtus o Sizyfovi</i> je esej, <i>Cudzinec</i> román, Sartrov text prednáška,
+<i>Bytie a čas</i> traktát. Román neargumentuje ako esej.</li>
+<li><b>Hľadaj, čo je dané a čo je voľba.</b> Čo postava nemôže zmeniť (fakticita) a kde má možnosť rozhodnúť sa?</li>
+<li><b>Podčiarkni pojmy zo slovníčka</b> a pozri sa, ako ich autor používa.</li>
+<li><b>Preformuluj vlastnými slovami, bez žargónu.</b> Ak to nejde, ešte si nerozumel. Jasnosť je podľa Poppera
+morálna povinnosť.</li>
+<li><b>Opýtaj sa na druhých:</b> čo táto sloboda umožňuje a čo znemožňuje ľuďom okolo?</li>
+</ol>
+
+<h2>Otázky na zamyslenie</h2>
+<ol class="qs">
+<li>Ak ti niekto dokonale vysvetlí, čo je človek, dozvieš sa aj to, čo máš urobiť so svojím životom?</li>
+<li>Koľko z tvojej identity je výsledok okolností, ktoré si si nevybral? Čo by z teba zostalo, keby si sa narodil
+pred dvetisíc rokmi v Rímskej ríši? A čo by si mal spoločné s človekom, ktorý vtedy žil?</li>
+<li>Prečo by mala byť večnosť podmienkou toho, aby niečo malo hodnotu? Platí to pre knihu, hudbu, lásku?</li>
+<li>Čo odkladáš na „potom“ („keď skončím školu, keď budem zabezpečený…“)? Ako by sa zmenil tvoj vzťah k prítomnosti?</li>
+<li>Kde si sa naposledy rozhodol nerozhodnúť? Bolo to naozaj nerozhodnutie, alebo zlá viera („iba plním svoju úlohu“)?</li>
+<li>Komu by si sa obrátil o radu pri dileme ako Sartrov študent? Čo o tvojom rozhodnutí prezrádza už výber poradcu?</li>
+<li>Čo svojimi rozhodnutiami umožňuješ druhým a čo im znemožňuješ?</li>
+<li>Súdime ľudí podľa toho, čo vidíme, alebo podľa toho, ako sa zhodujú s našou predstavou dobrého človeka? Čo hovoria dva pohreby, Meursaultov a Wilhelmov?</li>
+</ol>
+
+<h2>Moje poznámky</h2>
+<div class="lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+  <div class="foot"><div class="fp"><img src="../images/holub-kruh.png" alt=""></div>
+    <span><b>FilozofiaDenne</b> · Marko Marciano · www.filozofiadenne.sk</span>
+    <span class="n">12 / 13</span></div>
+</section>
+<section class="page closing">
+  <div class="e-pigeon"><img src="../images/holub-kruh.png" alt=""></div>
+  <div class="e-logo">FilozofiaDenne</div>
+  <div class="e-tag">N E Z Á V I S L Ý &nbsp; F I L O Z O F I C K Ý &nbsp; P R O J E K T &nbsp; N A &nbsp; S L O V E N S K U</div>
+  <div class="e-body">
+    <p>Pravidelné videá, články a príspevky.<br>
+    Každý mesiac <b>Filozofický mesačník</b> s ručnými ilustráciami na <b>www.filozofiadenne.sk</b>.<br>
+    Všetko je navždy zadarmo, bez reklám, poplatkov a spoluprác.</p>
+    <p>Ak sa ti projekt páči, môžeš ho dobrovoľne podporiť ľubovoľnou sumou na náš bankový účet<br>
+    alebo vstupom do <b>Filozofického zväzu</b> symbolickou sumou 5&nbsp;€ mesačne.</p>
+  </div>
+  <div class="e-qr"><svg viewBox="0 0 29 29" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM11 0h1v1h-1zM12 0h1v1h-1zM18 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM16 1h1v1h-1zM19 1h1v1h-1zM20 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM11 2h1v1h-1zM13 2h1v1h-1zM15 2h1v1h-1zM16 2h1v1h-1zM17 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM17 5h1v1h-1zM19 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM14 7h1v1h-1zM17 7h1v1h-1zM0 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM11 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM28 8h1v1h-1zM0 9h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM25 9h1v1h-1zM26 9h1v1h-1zM27 9h1v1h-1zM28 9h1v1h-1zM2 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM9 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM28 10h1v1h-1zM0 11h1v1h-1zM1 11h1v1h-1zM3 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM13 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM21 11h1v1h-1zM24 11h1v1h-1zM25 11h1v1h-1zM27 11h1v1h-1zM28 11h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM27 12h1v1h-1zM2 13h1v1h-1zM3 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM18 13h1v1h-1zM22 13h1v1h-1zM24 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM0 14h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM15 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM21 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM28 14h1v1h-1zM2 15h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM11 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM22 15h1v1h-1zM27 15h1v1h-1zM28 15h1v1h-1zM0 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM23 16h1v1h-1zM27 16h1v1h-1zM0 17h1v1h-1zM2 17h1v1h-1zM3 17h1v1h-1zM12 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM25 17h1v1h-1zM27 17h1v1h-1zM28 17h1v1h-1zM3 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM24 18h1v1h-1zM26 18h1v1h-1zM28 18h1v1h-1zM2 19h1v1h-1zM3 19h1v1h-1zM7 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM17 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM27 19h1v1h-1zM28 19h1v1h-1zM0 20h1v1h-1zM1 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM13 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM28 20h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM28 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM28 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM27 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM10 25h1v1h-1zM12 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM19 25h1v1h-1zM21 25h1v1h-1zM23 25h1v1h-1zM28 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM10 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM10 27h1v1h-1zM11 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM28 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM11 28h1v1h-1zM12 28h1v1h-1zM15 28h1v1h-1zM17 28h1v1h-1zM18 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM27 28h1v1h-1z" fill="#111"/></svg></div>
+  <div class="e-qrcap"><b>Filozofický zväz</b><br>www.filozofiadenne.sk/zvaz</div>
+  <div class="e-sign">Marko Marciano</div>
+  <div class="e-role">F I L O Z O F &nbsp;·&nbsp; A U T O R &nbsp; P R O J E K T U &nbsp; F I L O Z O F I A D E N N E</div>
+  <div class="e-note">Ťahák je študijná pomôcka k prednáške <i>Existencializmus: Všetko na jednom mieste</i> a nenahrádza primárne texty. Dátumy sú približné.<br>
+  Video prednáška: <a href="https://www.youtube.com/watch?v=oAW5NjxevIA">youtube.com/watch?v=oAW5NjxevIA</a><br>
+  Vedomostiam a kritickému vzťahu k pravde, zdar.</div>
+  <div class="c-bar"></div>
+</section>
+<script>
+(function(){var m=location.hash.match(/p(\d+)/);if(m){document.querySelectorAll('.page').forEach(function(p,i){if(i+1!=+m[1])p.style.display='none';});}})();
+window.addEventListener('load', function () {
+  var bad = [];
+  document.querySelectorAll('.page').forEach(function (p, i) {
+    var c = p.querySelector('.content');
+    if (!c) return;
+    var last = c.lastElementChild;
+    var limit = c.getBoundingClientRect().bottom;
+    var end = last ? last.getBoundingClientRect().bottom : 0;
+    var used = Math.round((end - c.getBoundingClientRect().top) / 3.7795);
+    var cap = Math.round((limit - c.getBoundingClientRect().top) / 3.7795);
+    bad.push('p' + (i + 1) + ': ' + used + '/' + cap + 'mm' + (end > limit + 1 ? ' PRETEKA' : ''));
+  });
+  var d = document.createElement('div'); d.id = 'fitreport'; d.textContent = bad.join(' | ');
+  d.style.display = 'none'; document.body.appendChild(d);
+});
+</script>
+</body></html>
