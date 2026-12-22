@@ -1,0 +1,125 @@
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', sans-serif; font-size: 9.4pt; line-height: 1.46; color: #1a1a1a;
+       -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+a { color: inherit; }
+.page { width: 210mm; height: 297mm; position: relative; overflow: hidden; background: #fff;
+        break-after: page; page-break-after: always; }
+.page:last-of-type { break-after: auto; page-break-after: auto; }
+.star { color: #a51317; }
+
+/* --- vnútorná strana --- */
+.head { position: absolute; left: 0; top: 0; right: 0; height: 43mm; background: #161616; color: #fff; }
+.head::before { content: ""; position: absolute; inset: 0;
+   background: repeating-linear-gradient(115deg, rgba(255,255,255,.055) 0 .2mm, transparent .2mm 3.6mm); }
+.head .label { position: absolute; left: 16mm; top: 10.5mm; font-size: 6.6pt; letter-spacing: .26em; color: #c9c9c9; }
+.head .title { position: absolute; left: 16mm; top: 20.5mm; right: 50mm; font-weight: 300; font-size: 20pt;
+               line-height: 1.12; color: #fff; }
+.head .logo { position: absolute; right: 37mm; top: 7mm; font-family: 'Brush Script MT', cursive; font-style: italic;
+              font-size: 27pt; color: #fff; }
+.head .pg { position: absolute; right: 13mm; top: 6mm; width: 20mm; height: 20mm; border-radius: 50%; overflow: hidden; }
+.head .pg img, .c-pigeon img, .e-pigeon img, .foot .fp img { width: 100%; height: 100%; display: block;
+   filter: invert(1); mix-blend-mode: screen; }
+.head svg.edge { position: absolute; left: 0; right: 0; bottom: -8.8mm; width: 210mm; height: 9mm; }
+.content { position: absolute; left: 16mm; right: 16mm; top: 52mm; bottom: 19mm; }
+.foot { position: absolute; left: 16mm; right: 16mm; bottom: 7.5mm; border-top: .25mm solid #bdbdbd;
+        padding-top: 2mm; display: flex; align-items: center; font-size: 7.2pt; color: #666; }
+.foot .fp { width: 6.5mm; height: 6.5mm; border-radius: 50%; overflow: hidden; background: #161616; margin-right: 2mm; }
+.foot b { color: #111; font-weight: 600; }
+.foot .n { margin-left: auto; }
+
+h2 { font-family: Georgia, serif; font-weight: 700; font-size: 12pt; margin: 4.6mm 0 2.4mm; padding-bottom: 1mm;
+     border-bottom: .55mm solid #111; line-height: 1.2; }
+h2 small { font-weight: 400; font-style: italic; font-size: 8.4pt; color: #555; }
+.content > h2:first-child { margin-top: 0; }
+p { margin: 0 0 2.6mm; }
+p.lead { font-size: 9.6pt; }
+p.note { font-size: 8pt; color: #555; margin-bottom: 3mm; line-height: 1.4; }
+p.cap { font-size: 8pt; color: #555; margin: 2mm 0 0; }
+
+.callout { padding: 2.5mm 3.6mm; margin: 3mm 0; font-size: 9pt; line-height: 1.42; }
+.callout.red { border: .3mm solid #a51317; border-left: 1.3mm solid #a51317; color: #a51317; }
+.callout.red b, .callout.red a { color: #a51317; }
+.callout.ink { border: .3mm solid #111; }
+.callout.dark { background: #111; color: #fff; padding: 3.4mm 4mm; }
+.callout.dark b { font-family: Georgia, serif; font-size: 11pt; }
+
+.cards { display: grid; gap: 2.4mm; }
+.cards.c2 { grid-template-columns: 1fr 1fr; }
+.cards.c3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { border: .3mm solid #111; padding: 2.4mm 3mm; background: #fff; }
+.card.dark { background: #111; color: #fff; }
+.card .k { font-size: 6.4pt; letter-spacing: .2em; font-weight: 700; color: #a51317; }
+.card.dark .k { color: #e45a5f; }
+.card .h { font-family: Georgia, serif; font-weight: 700; font-size: 12pt; margin: .6mm 0; }
+.card .d { font-size: 8.6pt; line-height: 1.38; }
+
+ol.theses { padding-left: 5.2mm; margin: 0; }
+ol.theses li { margin-bottom: 1.5mm; padding-left: 1mm; }
+ol.qs { list-style: none; counter-reset: q; padding: 0; margin: 0; }
+ol.qs li { counter-increment: q; position: relative; padding-left: 7mm; margin-bottom: 2.2mm; }
+ol.qs li::before { content: counter(q); position: absolute; left: 0; top: .5mm; width: 4.6mm; height: 4.6mm;
+   border-radius: 50%; background: #111; color: #fff; font-size: 6.8pt; font-weight: 700; text-align: center; line-height: 4.6mm; }
+.lines i { display: block; height: 7.6mm; border-bottom: .25mm solid #c7c7c7; }
+ul.online { padding-left: 4.6mm; margin: 0 0 2mm; }
+ul.online li { margin-bottom: 1.2mm; font-size: 8.8pt; }
+
+table.t { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 8.2pt; line-height: 1.36; margin: 0 0 1mm; }
+table.t th { background: #111; color: #fff; font-size: 6.6pt; letter-spacing: .2em; font-weight: 600; text-align: left;
+             padding: 2mm 2.4mm; }
+table.t td { padding: 1.45mm 2.4mm; vertical-align: top; border-bottom: .2mm solid #dcdcdc; }
+table.t tr.z td { background: #f3f3f3; }
+table.t tr.grp td { background: #e3e3e3; font-weight: 700; font-size: 6.9pt; letter-spacing: .2em; padding: 1.3mm 2.4mm; }
+table.t td i { color: #444; }
+table.cmp td { font-size: 8.2pt; }
+
+.lit { border-left: 1mm solid #111; padding: .2mm 0 .2mm 2.8mm; margin: 0 0 1.9mm; }
+.lit .lt { font-size: 8.9pt; line-height: 1.3; }
+.lit .lt b { font-family: Georgia, serif; font-size: 9.6pt; }
+.lit .ld { font-size: 8pt; color: #333; line-height: 1.3; }
+
+.eq { display: flex; align-items: stretch; gap: 2mm; }
+.eqb { flex: 1; border: .3mm solid #111; padding: 2.4mm 2.6mm; text-align: center; }
+.eqb .k { font-size: 6.4pt; letter-spacing: .2em; font-weight: 700; color: #a51317; }
+.eqb b { display: block; font-family: Georgia, serif; font-size: 11pt; margin: .5mm 0; }
+.eqb span { font-size: 8pt; color: #444; }
+.eqb.dk { background: #111; color: #fff; }
+.eqb.dk .k { color: #e45a5f; } .eqb.dk span { color: #d0d0d0; }
+.eqo { align-self: center; font-family: Georgia, serif; font-size: 16pt; font-weight: 700; }
+
+/* --- titulka --- */
+.cover, .closing { background: #151515; color: #fff; }
+.cover::before, .closing::before { content: ""; position: absolute; inset: 0;
+   background: repeating-linear-gradient(115deg, rgba(255,255,255,.05) 0 .2mm, transparent .2mm 4mm); }
+.c-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 8.6mm; background: #a51317; }
+.c-pigeon { position: absolute; left: 18mm; top: 14mm; width: 35mm; height: 35mm; border-radius: 50%; overflow: hidden; }
+.c-logo { position: absolute; right: 14mm; top: 13mm; font-family: 'Brush Script MT', cursive; font-style: italic; font-size: 41pt; }
+.c-main { position: absolute; left: 18mm; right: 18mm; top: 96mm; }
+.c-title { font-family: Georgia, serif; font-weight: 700; font-size: 52pt; line-height: 1.05; }
+.c-sub { font-family: Georgia, serif; font-style: italic; font-size: 22pt; color: #d6d6d6; margin-top: 5mm; }
+.c-rule { width: 38mm; height: 1.1mm; background: #a51317; margin: 10mm 0 8mm; }
+.c-desc { font-weight: 300; font-size: 11.2pt; color: #c9c9c9; max-width: 150mm; line-height: 1.55; }
+.c-vl { margin-top: 9mm; font-size: 7pt; letter-spacing: .18em; color: #e45a5f; }
+.c-link { margin-top: 1mm; font-size: 9.5pt; text-decoration: underline; }
+.c-sign { position: absolute; left: 18mm; bottom: 46mm; font-family: 'Brush Script MT', cursive; font-style: italic; font-size: 34pt; }
+.c-role { position: absolute; left: 18mm; bottom: 38mm; font-size: 6.8pt; letter-spacing: .12em; color: #c9c9c9; }
+.c-url { position: absolute; left: 18mm; bottom: 17mm; font-size: 7.4pt; letter-spacing: .14em; color: #c9c9c9; }
+
+/* --- záverečná strana --- */
+.e-pigeon { position: absolute; left: 76mm; top: 33mm; width: 58mm; height: 58mm; border-radius: 50%; overflow: hidden; }
+.e-logo { position: absolute; left: 0; right: 0; top: 99mm; text-align: center; font-family: 'Brush Script MT', cursive;
+          font-style: italic; font-size: 38pt; }
+.e-tag { position: absolute; left: 0; right: 0; top: 123mm; text-align: center; font-size: 6.6pt; letter-spacing: .14em; color: #c9c9c9; }
+.e-body { position: absolute; left: 20mm; right: 20mm; top: 138mm; text-align: center; font-weight: 300; font-size: 10pt;
+          line-height: 1.6; color: #e6e6e6; }
+.e-body b { font-weight: 700; color: #fff; } .e-body p { margin: 0 0 6mm; }
+.e-qr { position: absolute; left: 90mm; top: 183mm; width: 30mm; height: 30mm; background: #fff; padding: 2.2mm; border-radius: 2mm; }
+.e-qr svg { width: 100%; height: 100%; display: block; }
+.e-qrcap { position: absolute; left: 0; right: 0; top: 217mm; text-align: center; font-size: 8.6pt; color: #ddd; line-height: 1.45; }
+.e-qrcap b { color: #fff; }
+.e-sign { position: absolute; left: 0; right: 0; bottom: 49mm; text-align: center; font-family: 'Brush Script MT', cursive;
+          font-style: italic; font-size: 30pt; }
+.e-role { position: absolute; left: 0; right: 0; bottom: 41mm; text-align: center; font-size: 6.4pt; letter-spacing: .12em; color: #c9c9c9; }
+.e-note { position: absolute; left: 14mm; right: 14mm; bottom: 15mm; text-align: center; font-size: 6.8pt; color: #bdbdbd; line-height: 1.5; }
+.e-note a { color: #bdbdbd; }

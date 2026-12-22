@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="sk"><head><meta charset="UTF-8"><title>Ako čítať ako filozof – Ťahák | FilozofiaDenne</title><style>@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', sans-serif; font-size: 9.4pt; line-height: 1.46; color: #1a1a1a;
+       -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+a { color: inherit; }
+.page { width: 210mm; height: 297mm; position: relative; overflow: hidden; background: #fff;
+        break-after: page; page-break-after: always; }
+.page:last-of-type { break-after: auto; page-break-after: auto; }
+.star { color: #a51317; }
+
+/* --- vnútorná strana --- */
+.head { position: absolute; left: 0; top: 0; right: 0; height: 43mm; background: #161616; color: #fff; }
+.head::before { content: ""; position: absolute; inset: 0;
+   background: repeating-linear-gradient(115deg, rgba(255,255,255,.055) 0 .2mm, transparent .2mm 3.6mm); }
+.head .label { position: absolute; left: 16mm; top: 10.5mm; font-size: 6.6pt; letter-spacing: .26em; color: #c9c9c9; }
+.head .title { position: absolute; left: 16mm; top: 20.5mm; right: 50mm; font-weight: 300; font-size: 20pt;
+               line-height: 1.12; color: #fff; }
+.head .logo { position: absolute; right: 37mm; top: 7mm; font-family: 'Brush Script MT', cursive; font-style: italic;
+              font-size: 27pt; color: #fff; }
+.head .pg { position: absolute; right: 13mm; top: 6mm; width: 20mm; height: 20mm; border-radius: 50%; overflow: hidden; }
+.head .pg img, .c-pigeon img, .e-pigeon img, .foot .fp img { width: 100%; height: 100%; display: block;
+   filter: invert(1); mix-blend-mode: screen; }
+.head svg.edge { position: absolute; left: 0; right: 0; bottom: -8.8mm; width: 210mm; height: 9mm; }
+.content { position: absolute; left: 16mm; right: 16mm; top: 52mm; bottom: 19mm; }
+.foot { position: absolute; left: 16mm; right: 16mm; bottom: 7.5mm; border-top: .25mm solid #bdbdbd;
+        padding-top: 2mm; display: flex; align-items: center; font-size: 7.2pt; color: #666; }
+.foot .fp { width: 6.5mm; height: 6.5mm; border-radius: 50%; overflow: hidden; background: #161616; margin-right: 2mm; }
+.foot b { color: #111; font-weight: 600; }
+.foot .n { margin-left: auto; }
+
+h2 { font-family: Georgia, serif; font-weight: 700; font-size: 12pt; margin: 4.6mm 0 2.4mm; padding-bottom: 1mm;
+     border-bottom: .55mm solid #111; line-height: 1.2; }
+h2 small { font-weight: 400; font-style: italic; font-size: 8.4pt; color: #555; }
+.content > h2:first-child { margin-top: 0; }
+p { margin: 0 0 2.6mm; }
+p.lead { font-size: 9.6pt; }
+p.note { font-size: 8pt; color: #555; margin-bottom: 3mm; line-height: 1.4; }
+p.cap { font-size: 8pt; color: #555; margin: 2mm 0 0; }
+
+.callout { padding: 2.5mm 3.6mm; margin: 3mm 0; font-size: 9pt; line-height: 1.42; }
+.callout.red { border: .3mm solid #a51317; border-left: 1.3mm solid #a51317; color: #a51317; }
+.callout.red b, .callout.red a { color: #a51317; }
+.callout.ink { border: .3mm solid #111; }
+.callout.dark { background: #111; color: #fff; padding: 3.4mm 4mm; }
+.callout.dark b { font-family: Georgia, serif; font-size: 11pt; }
+
+.cards { display: grid; gap: 2.4mm; }
+.cards.c2 { grid-template-columns: 1fr 1fr; }
+.cards.c3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { border: .3mm solid #111; padding: 2.4mm 3mm; background: #fff; }
+.card.dark { background: #111; color: #fff; }
+.card .k { font-size: 6.4pt; letter-spacing: .2em; font-weight: 700; color: #a51317; }
+.card.dark .k { color: #e45a5f; }
+.card .h { font-family: Georgia, serif; font-weight: 700; font-size: 12pt; margin: .6mm 0; }
+.card .d { font-size: 8.6pt; line-height: 1.38; }
+
+ol.theses { padding-left: 5.2mm; margin: 0; }
+ol.theses li { margin-bottom: 1.5mm; padding-left: 1mm; }
+ol.qs { list-style: none; counter-reset: q; padding: 0; margin: 0; }
+ol.qs li { counter-increment: q; position: relative; padding-left: 7mm; margin-bottom: 2.2mm; }
+ol.qs li::before { content: counter(q); position: absolute; left: 0; top: .5mm; width: 4.6mm; height: 4.6mm;
+   border-radius: 50%; background: #111; color: #fff; font-size: 6.8pt; font-weight: 700; text-align: center; line-height: 4.6mm; }
+.lines i { display: block; height: 7.6mm; border-bottom: .25mm solid #c7c7c7; }
+ul.online { padding-left: 4.6mm; margin: 0 0 2mm; }
+ul.online li { margin-bottom: 1.2mm; font-size: 8.8pt; }
+
+table.t { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 8.2pt; line-height: 1.36; margin: 0 0 1mm; }
+table.t th { background: #111; color: #fff; font-size: 6.6pt; letter-spacing: .2em; font-weight: 600; text-align: left;
+             padding: 2mm 2.4mm; }
+table.t td { padding: 1.45mm 2.4mm; vertical-align: top; border-bottom: .2mm solid #dcdcdc; }
+table.t tr.z td { background: #f3f3f3; }
+table.t tr.grp td { background: #e3e3e3; font-weight: 700; font-size: 6.9pt; letter-spacing: .2em; padding: 1.3mm 2.4mm; }
+table.t td i { color: #444; }
+table.cmp td { font-size: 8.2pt; }
+
+.lit { border-left: 1mm solid #111; padding: .2mm 0 .2mm 2.8mm; margin: 0 0 1.9mm; }
+.lit .lt { font-size: 8.9pt; line-height: 1.3; }
+.lit .lt b { font-family: Georgia, serif; font-size: 9.6pt; }
+.lit .ld { font-size: 8pt; color: #333; line-height: 1.3; }
+
+.eq { display: flex; align-items: stretch; gap: 2mm; }
+.eqb { flex: 1; border: .3mm solid #111; padding: 2.4mm 2.6mm; text-align: center; }
+.eqb .k { font-size: 6.4pt; letter-spacing: .2em; font-weight: 700; color: #a51317; }
+.eqb b { display: block; font-family: Georgia, serif; font-size: 11pt; margin: .5mm 0; }
+.eqb span { font-size: 8pt; color: #444; }
+.eqb.dk { background: #111; color: #fff; }
+.eqb.dk .k { color: #e45a5f; } .eqb.dk span { color: #d0d0d0; }
+.eqo { align-self: center; font-family: Georgia, serif; font-size: 16pt; font-weight: 700; }
+
+/* --- titulka --- */
+.cover, .closing { background: #151515; color: #fff; }
+.cover::before, .closing::before { content: ""; position: absolute; inset: 0;
+   background: repeating-linear-gradient(115deg, rgba(255,255,255,.05) 0 .2mm, transparent .2mm 4mm); }
+.c-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 8.6mm; background: #a51317; }
+.c-pigeon { position: absolute; left: 18mm; top: 14mm; width: 35mm; height: 35mm; border-radius: 50%; overflow: hidden; }
+.c-logo { position: absolute; right: 14mm; top: 13mm; font-family: 'Brush Script MT', cursive; font-style: italic; font-size: 41pt; }
+.c-main { position: absolute; left: 18mm; right: 18mm; top: 96mm; }
+.c-title { font-family: Georgia, serif; font-weight: 700; font-size: 52pt; line-height: 1.05; }
+.c-sub { font-family: Georgia, serif; font-style: italic; font-size: 22pt; color: #d6d6d6; margin-top: 5mm; }
+.c-rule { width: 38mm; height: 1.1mm; background: #a51317; margin: 10mm 0 8mm; }
+.c-desc { font-weight: 300; font-size: 11.2pt; color: #c9c9c9; max-width: 150mm; line-height: 1.55; }
+.c-vl { margin-top: 9mm; font-size: 7pt; letter-spacing: .18em; color: #e45a5f; }
+.c-link { margin-top: 1mm; font-size: 9.5pt; text-decoration: underline; }
+.c-sign { position: absolute; left: 18mm; bottom: 46mm; font-family: 'Brush Script MT', cursive; font-style: italic; font-size: 34pt; }
+.c-role { position: absolute; left: 18mm; bottom: 38mm; font-size: 6.8pt; letter-spacing: .12em; color: #c9c9c9; }
+.c-url { position: absolute; left: 18mm; bottom: 17mm; font-size: 7.4pt; letter-spacing: .14em; color: #c9c9c9; }
+
+/* --- záverečná strana --- */
+.e-pigeon { position: absolute; left: 76mm; top: 33mm; width: 58mm; height: 58mm; border-radius: 50%; overflow: hidden; }
+.e-logo { position: absolute; left: 0; right: 0; top: 99mm; text-align: center; font-family: 'Brush Script MT', cursive;
+          font-style: italic; font-size: 38pt; }
+.e-tag { position: absolute; left: 0; right: 0; top: 123mm; text-align: center; font-size: 6.6pt; letter-spacing: .14em; color: #c9c9c9; }
+.e-body { position: absolute; left: 20mm; right: 20mm; top: 138mm; text-align: center; font-weight: 300; font-size: 10pt;
+          line-height: 1.6; color: #e6e6e6; }
+.e-body b { font-weight: 700; color: #fff; } .e-body p { margin: 0 0 6mm; }
+.e-qr { position: absolute; left: 90mm; top: 183mm; width: 30mm; height: 30mm; background: #fff; padding: 2.2mm; border-radius: 2mm; }
+.e-qr svg { width: 100%; height: 100%; display: block; }
+.e-qrcap { position: absolute; left: 0; right: 0; top: 217mm; text-align: center; font-size: 8.6pt; color: #ddd; line-height: 1.45; }
+.e-qrcap b { color: #fff; }
+.e-sign { position: absolute; left: 0; right: 0; bottom: 49mm; text-align: center; font-family: 'Brush Script MT', cursive;
+          font-style: italic; font-size: 30pt; }
+.e-role { position: absolute; left: 0; right: 0; bottom: 41mm; text-align: center; font-size: 6.4pt; letter-spacing: .12em; color: #c9c9c9; }
+.e-note { position: absolute; left: 14mm; right: 14mm; bottom: 15mm; text-align: center; font-size: 6.8pt; color: #bdbdbd; line-height: 1.5; }
+.e-note a { color: #bdbdbd; }
+</style></head><body><section class="page inner">
+  <div class="head">
+    <div class="label">ŤAHÁK · ÚVAHA</div>
+    <div class="title">Ako čítať ako filozof</div>
+    <div class="logo">FilozofiaDenne</div>
+    <div class="pg"><img src="../images/holub-kruh.png" alt=""></div>
+    <svg class="edge" viewBox="0 0 210 9" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 0 L0 5 L7 2 L13 6 L21 3 L27 7 L36 1.5 L43 5.5 L52 2.5 L58 6.5 L67 3 L75 7.5 L82 2 L90 6 L97 1.5 L106 5.5 L113 3 L121 7 L128 2.5 L136 6.5 L143 1.5 L152 5 L160 3 L167 7 L176 2 L183 6 L191 3.5 L198 7 L205 2.5 L210 5 L210 0 Z" fill="#161616"/></svg>
+  </div>
+  <div class="content">
+<p class="lead">Čítaš, ale zabúdaš? Filozofická kniha je <b>rozhovor s autorom</b>, nie text, ktorý sa dá pasívne
+prejsť očami. Štyri kroky, vďaka ktorým si z knihy odnesieš argumenty, nielen pocit, že si ju čítal.
+Fungujú aj pri odbornej literatúre z iných oblastí.</p>
+
+<h2>Štyri kroky</h2>
+<div class="cards c2">
+  <div class="card"><div class="k">KROK 1</div><div class="h">Osvoj si knihu</div>
+    <div class="d">Kniha je tvoja. Píš do nej, podčiarkuj, pýtaj sa. Poznámky na okraji sú písomný záznam tvojho
+    rozhovoru s autorom.</div></div>
+  <div class="card"><div class="k">KROK 2</div><div class="h">Vytvor orientačné body</div>
+    <div class="d">Kapitolu najprv prelistuj (štruktúra, nadpisy, zoznamy). Potom ju čítaj s ceruzkou a lepiacimi
+    záložkami a označ argumenty, ktoré tvoria kostru textu. Neznačkuj každú drobnosť.</div></div>
+  <div class="card"><div class="k">KROK 3</div><div class="h">Zhrň vlastnými slovami</div>
+    <div class="d">Na prázdne strany na konci knihy napíš zhrnutie kapitoly podľa svojich orientačných bodov.
+    Nie citáty, ale vlastné slová. Môžeš aj kresliť diagramy.</div></div>
+  <div class="card dark"><div class="k">KROK 4</div><div class="h">Archivuj</div>
+    <div class="d">Knihy nenosíš všade so sebou. Zvoľ jednoduchý systém, ku ktorému sa vieš vrátiť: zápisník
+    (aj filozofický denník), kartotéka, aplikácia, Word v počítači alebo poznámky v telefóne.</div></div>
+</div>
+
+<h2>Čo si písať na okraj strany</h2>
+<ol class="theses">
+<li><b>Prečo si to autor myslí?</b> Z čoho tento záver vyplýva?</li>
+<li><b>Čo presne rozumie pod týmto pojmom?</b></li>
+<li><b>Nie je to v rozpore</b> s tým, čo napísal pár strán predtým?</li>
+<li><b>Viem uviesť protipríklad?</b></li>
+<li><b>Tomuto nerozumiem.</b> Pri filozofii je kľúčové nájsť presné miesto, kde si autorovi prestal rozumieť. „Nerozumiem
+Descartovi“ nikam nevedie, „nerozumiem tomuto predpokladu v jeho argumente“ ti ukáže, čomu sa máš venovať.</li>
+</ol>
+
+<h2>Tri pravidlá filozofického čítania</h2>
+<div class="cards c3">
+  <div class="card"><div class="k">KTO HOVORÍ</div><div class="h">Rozlišuj hlasy</div>
+    <div class="d">Čo zastáva autor, čo pripisuje inému filozofovi a čo uvádza ako námietku? Že Blackburn vysvetľuje
+    Descarta neznamená, že s ním súhlasí.</div></div>
+  <div class="card"><div class="k">NAJPRV POCHOP</div><div class="h">Silná verzia</div>
+    <div class="d">Skôr než argument kritizuješ, sformuluj ho tak, aby s ním súhlasil aj jeho autor. Vyvrátiť
+    nepochopený argument je ľahké.</div></div>
+  <div class="card dark"><div class="k">TEST</div><div class="h">Vlastnými slovami</div>
+    <div class="d">Ak dokážeš zhrnúť kapitolu bez citovania a sformulovať vlastnú otázku, text si spracoval.</div></div>
+</div>
+
+<h2>Moje poznámky</h2>
+<div class="lines"><i></i><i></i></div>
+  </div>
+  <div class="foot"><div class="fp"><img src="../images/holub-kruh.png" alt=""></div>
+    <span><b>FilozofiaDenne</b> · Marko Marciano · www.filozofiadenne.sk</span>
+    <span class="n">1 / 2</span></div>
+</section>
+
+<section class="page inner">
+  <div class="head">
+    <div class="label">ŤAHÁK · ÚVAHA</div>
+    <div class="title">Ukážka: Descartes u Blackburna</div>
+    <div class="logo">FilozofiaDenne</div>
+    <div class="pg"><img src="../images/holub-kruh.png" alt=""></div>
+    <svg class="edge" viewBox="0 0 210 9" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 0 L0 5 L7 2 L13 6 L21 3 L27 7 L36 1.5 L43 5.5 L52 2.5 L58 6.5 L67 3 L75 7.5 L82 2 L90 6 L97 1.5 L106 5.5 L113 3 L121 7 L128 2.5 L136 6.5 L143 1.5 L152 5 L160 3 L167 7 L176 2 L183 6 L191 3.5 L198 7 L205 2.5 L210 5 L210 0 Z" fill="#161616"/></svg>
+  </div>
+  <div class="content">
+<p class="note">Príklad z úvahy: Simon Blackburn, <i>Think: A Compelling Introduction to Philosophy</i>, kapitola 1
+<i>Knowledge</i> (Poznanie). Takto môžu vyzerať tvoje značky a zhrnutie.</p>
+
+<h2>Orientačné body v texte</h2>
+<table class="t"><colgroup><col style="width:27%"><col style="width:73%"></colgroup>
+<thead><tr><th>ORIENTAČNÝ BOD</th><th>ČO SI K NEMU ZAPÍŠEM</th></tr></thead><tbody>
+<tr><td><b>1 · Otázka</b></td><td>Existuje niečo, o čom nemôžem za žiadnych okolností pochybovať?</td></tr>
+<tr class="z"><td><b>2 · Omylnosť zmyslov</b></td><td>Zmysly ma niekedy oklamali (predmet z diaľky vyzeral ako človek). <i>Námietka:</i> vyplýva z toho dôvod pochybovať o všetkom? Že som si niečo pomýlil, nespochybňuje, že držím v ruke knihu.</td></tr>
+<tr><td><b>3 · Argument sna</b></td><td>Ako viem, že sa mi práve nesníva? Aj experiment (uštipnúť sa, pozrieť na hodinky) sa mi môže len snívať. Pochybnosť sa rozširuje aj na zmyslové skúsenosti, ktoré považujeme za samozrejmé.</td></tr>
+</tbody></table>
+
+
+<div class="callout red">
+<b>Poznámka na okraj:</b> Descartes sa nepokúša dokázať, že práve snívam. Na jeho účel stačí, že možnosť sna
+zatiaľ nevylúčim s absolútnou istotou. To je zásadný rozdiel.
+</div>
+
+<h2>Zhrnutie vlastnými slovami <small>(na konci knihy)</small></h2>
+<p>Descartes hľadá nespochybniteľný základ poznania. Zmysly nás niekedy klamú, preto skúma, do akej miery sa na ne
+môžeme spoľahnúť. Argument sna ukazuje, že pochybovať sa dá aj o bezprostrednej zmyslovej skúsenosti: pokiaľ
+nedokážem s istotou vylúčiť, že snívam, tieto skúsenosti nespĺňajú požiadavku absolútnej istoty, ktorú hľadá.</p>
+
+<div class="callout ink">
+<b>Moja vlastná otázka:</b> Musí byť ľudské poznanie absolútne isté, aby sme ho mohli nazvať poznaním? A ak nie,
+čo to znamená pre Descartov projekt?
+</div>
+
+<h2>Čo si archivovať</h2>
+<p>Meno autora · názov diela · vydanie · číslo strany · argumenty · vlastné poznámky · súvislosti s inými filozofmi
+(napr. Descartes a Hume pri skepticizme). Po pol roku sa vrátiš k zápisu za pár sekúnd.</p>
+<p class="note"><b>Pozor na umelú produktivitu.</b> Systém má byť praktický, nemá ťa vyčerpávať ani zaberať priveľa času.
+Perfekcionistické organizovanie sa ľahko zamení za skutočnú prácu s textom.</p>
+
+<div class="callout dark">
+<b>Čítanie nie je súťaž.</b><br>
+Pri filozofii môžeš nad tromi stranami stráviť celé popoludnie (niekedy aj týždne): vrátiť sa k odsekom,
+hľadať pojmy, porovnávať výklady. Ak po knihe vieš presnejšie sformulovať problém, vidíš slabiny vlastného presvedčenia alebo si ochotný
+zmeniť názor, kniha splnila svoj účel.
+</div>
+
+<h2>Kniha z ukážky</h2>
+<div class="lit"><div class="lt"><b>Simon Blackburn: Think</b> <i>(1999)</i></div>
+<div class="ld">Úvod do filozofie: poznanie, myseľ, slobodná vôľa, osobná identita, Boh, morálka.</div></div>
+<p class="cap" style="text-align:center;margin-top:3mm">Video úvaha: <a href="https://www.youtube.com/watch?v=UaBQ_J-W_Wc">youtube.com/watch?v=UaBQ_J-W_Wc</a><br><i>Vedomostiam a poznaniu zdar.</i></p>
+  </div>
+  <div class="foot"><div class="fp"><img src="../images/holub-kruh.png" alt=""></div>
+    <span><b>FilozofiaDenne</b> · Marko Marciano · www.filozofiadenne.sk · zadarmo, bez reklám</span>
+    <span class="n">2 / 2</span></div>
+</section>
+<script>window.addEventListener('load',function(){var r=[];document.querySelectorAll('.page').forEach(function(p,i){var c=p.querySelector('.content');var l=c.lastElementChild;var cb=c.getBoundingClientRect();r.push('p'+(i+1)+': '+Math.round((l.getBoundingClientRect().bottom-cb.top)/3.7795)+'/'+Math.round((cb.bottom-cb.top)/3.7795)+'mm'+(l.getBoundingClientRect().bottom>cb.bottom+1?' PRETEKA':''));});var d=document.createElement('div');d.id='fitreport';d.textContent=r.join(' | ');d.style.display='none';document.body.appendChild(d);});</script></body></html>
