@@ -826,3 +826,33 @@ zvaz-image {
 .lecture-card .lecture-kind + h2 {
     margin-top: 0;
 }
+/* ========== ŠTUDOVŇA ========== */
+.studovna-page .studovna-stats {
+    font-size: 18px;
+    letter-spacing: 0.5px;
+    margin-top: 30px;
+    font-weight: 700;
+}
+
+.studovna-page .studovna-months {
+    line-height: 2;
+}
+
+.studovna-page .studovna-months a {
+    white-space: nowrap;
+}
+
+.studovna-page .studovna-month h3 {
+    font-size: 22px;
+    margin: 40px 0 14px;
+}
+
+.studovna-page .studovna-month ol {
+    padding-left: 38px;
+    margin: 0 0 14px;
+}
+
+.studovna-page .studovna-month li {
+    margin-bottom: 6px;
+    line-height: 1.6;
+}
